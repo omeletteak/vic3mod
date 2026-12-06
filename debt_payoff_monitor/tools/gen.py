@@ -111,8 +111,8 @@ types dpm_types {{
 		resizeparent = no
 
 		background = {{
-			using = dark_area_rounded
-			margin = {{ 6 4 }}
+			using = default_background  # same solid panel as the vanilla outliner (dark_area_rounded is see-through)
+			alpha = 1
 		}}
 
 		flowcontainer = {{
