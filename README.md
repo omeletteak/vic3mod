@@ -31,3 +31,7 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\Documents\Paradox Interactiv
 ## 含めていないもの
 
 セーブデータ、ログ、配布用 zip、`save_chronicle` が作るデータベースやレポートは `.gitignore` で除外しています。
+
+## ライセンス
+
+[MIT](LICENSE)
