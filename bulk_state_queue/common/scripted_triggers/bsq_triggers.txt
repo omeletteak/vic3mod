@@ -1,0 +1,434 @@
+﻿# BSQ scripted triggers. State scope; root = the player country (scripted GUI root).
+# A filter is on when root has the variable bsq_f_<key>. Building = root.var:bsq_bidx.
+
+bsq_filter_can_build_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_can_build } }
+		OR = {
+			AND = { root = { var:bsq_bidx = 1 } can_construct_building = building_food_industry }
+			AND = { root = { var:bsq_bidx = 2 } can_construct_building = building_textile_mill }
+			AND = { root = { var:bsq_bidx = 3 } can_construct_building = building_furniture_manufactory }
+			AND = { root = { var:bsq_bidx = 4 } can_construct_building = building_glassworks }
+			AND = { root = { var:bsq_bidx = 5 } can_construct_building = building_tooling_workshop }
+			AND = { root = { var:bsq_bidx = 6 } can_construct_building = building_paper_mill }
+			AND = { root = { var:bsq_bidx = 7 } can_construct_building = building_chemical_plant }
+			AND = { root = { var:bsq_bidx = 8 } can_construct_building = building_synthetics_plant }
+			AND = { root = { var:bsq_bidx = 9 } can_construct_building = building_steel_mill }
+			AND = { root = { var:bsq_bidx = 10 } can_construct_building = building_motor_industry }
+			AND = { root = { var:bsq_bidx = 11 } can_construct_building = building_automotive_industry }
+			AND = { root = { var:bsq_bidx = 12 } can_construct_building = building_shipyard }
+			AND = { root = { var:bsq_bidx = 13 } can_construct_building = building_electrics_industry }
+			AND = { root = { var:bsq_bidx = 14 } can_construct_building = building_arms_industry }
+			AND = { root = { var:bsq_bidx = 15 } can_construct_building = building_artillery_foundry }
+			AND = { root = { var:bsq_bidx = 16 } can_construct_building = building_munition_plant }
+			AND = { root = { var:bsq_bidx = 17 } can_construct_building = building_explosives_factory }
+			AND = { root = { var:bsq_bidx = 18 } can_construct_building = building_power_plant }
+			AND = { root = { var:bsq_bidx = 19 } can_construct_building = building_iron_mine }
+			AND = { root = { var:bsq_bidx = 20 } can_construct_building = building_coal_mine }
+			AND = { root = { var:bsq_bidx = 21 } can_construct_building = building_lead_mine }
+			AND = { root = { var:bsq_bidx = 22 } can_construct_building = building_sulfur_mine }
+			AND = { root = { var:bsq_bidx = 23 } can_construct_building = building_gold_mine }
+			AND = { root = { var:bsq_bidx = 24 } can_construct_building = building_copper_mine }
+			AND = { root = { var:bsq_bidx = 25 } can_construct_building = building_logging_camp }
+			AND = { root = { var:bsq_bidx = 26 } can_construct_building = building_fishing_wharf }
+			AND = { root = { var:bsq_bidx = 27 } can_construct_building = building_whaling_station }
+			AND = { root = { var:bsq_bidx = 28 } can_construct_building = building_oil_rig }
+			AND = { root = { var:bsq_bidx = 29 } can_construct_building = building_wheat_farm }
+			AND = { root = { var:bsq_bidx = 30 } can_construct_building = building_rice_farm }
+			AND = { root = { var:bsq_bidx = 31 } can_construct_building = building_maize_farm }
+			AND = { root = { var:bsq_bidx = 32 } can_construct_building = building_millet_farm }
+			AND = { root = { var:bsq_bidx = 33 } can_construct_building = building_rye_farm }
+			AND = { root = { var:bsq_bidx = 34 } can_construct_building = building_livestock_ranch }
+			AND = { root = { var:bsq_bidx = 35 } can_construct_building = building_cotton_plantation }
+			AND = { root = { var:bsq_bidx = 36 } can_construct_building = building_coffee_plantation }
+			AND = { root = { var:bsq_bidx = 37 } can_construct_building = building_tea_plantation }
+			AND = { root = { var:bsq_bidx = 38 } can_construct_building = building_tobacco_plantation }
+			AND = { root = { var:bsq_bidx = 39 } can_construct_building = building_sugar_plantation }
+			AND = { root = { var:bsq_bidx = 40 } can_construct_building = building_dye_plantation }
+			AND = { root = { var:bsq_bidx = 41 } can_construct_building = building_opium_plantation }
+			AND = { root = { var:bsq_bidx = 42 } can_construct_building = building_silk_plantation }
+			AND = { root = { var:bsq_bidx = 43 } can_construct_building = building_banana_plantation }
+			AND = { root = { var:bsq_bidx = 44 } can_construct_building = building_vineyard }
+			AND = { root = { var:bsq_bidx = 45 } can_construct_building = building_rubber_plantation }
+			AND = { root = { var:bsq_bidx = 46 } can_construct_building = building_railway }
+			AND = { root = { var:bsq_bidx = 47 } can_construct_building = building_port }
+			AND = { root = { var:bsq_bidx = 48 } can_construct_building = building_university }
+			AND = { root = { var:bsq_bidx = 49 } can_construct_building = building_government_administration }
+			AND = { root = { var:bsq_bidx = 50 } can_construct_building = building_construction_sector }
+			AND = { root = { var:bsq_bidx = 51 } can_construct_building = building_barrack }
+			AND = { root = { var:bsq_bidx = 52 } can_construct_building = building_naval_administration }
+		}
+	}
+}
+
+bsq_filter_incorporated_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_incorporated } }
+		is_incorporated = yes
+	}
+}
+
+bsq_filter_homeland_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_homeland } }
+		is_homeland_of_country_cultures = root
+	}
+}
+
+bsq_filter_coastal_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_coastal } }
+		is_coastal = yes
+	}
+}
+
+bsq_filter_no_capital_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_no_capital } }
+		is_capital = no
+	}
+}
+
+bsq_filter_has_bld_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_has_bld } }
+		OR = {
+			AND = { root = { var:bsq_bidx = 1 } has_building = building_food_industry }
+			AND = { root = { var:bsq_bidx = 2 } has_building = building_textile_mill }
+			AND = { root = { var:bsq_bidx = 3 } has_building = building_furniture_manufactory }
+			AND = { root = { var:bsq_bidx = 4 } has_building = building_glassworks }
+			AND = { root = { var:bsq_bidx = 5 } has_building = building_tooling_workshop }
+			AND = { root = { var:bsq_bidx = 6 } has_building = building_paper_mill }
+			AND = { root = { var:bsq_bidx = 7 } has_building = building_chemical_plant }
+			AND = { root = { var:bsq_bidx = 8 } has_building = building_synthetics_plant }
+			AND = { root = { var:bsq_bidx = 9 } has_building = building_steel_mill }
+			AND = { root = { var:bsq_bidx = 10 } has_building = building_motor_industry }
+			AND = { root = { var:bsq_bidx = 11 } has_building = building_automotive_industry }
+			AND = { root = { var:bsq_bidx = 12 } has_building = building_shipyard }
+			AND = { root = { var:bsq_bidx = 13 } has_building = building_electrics_industry }
+			AND = { root = { var:bsq_bidx = 14 } has_building = building_arms_industry }
+			AND = { root = { var:bsq_bidx = 15 } has_building = building_artillery_foundry }
+			AND = { root = { var:bsq_bidx = 16 } has_building = building_munition_plant }
+			AND = { root = { var:bsq_bidx = 17 } has_building = building_explosives_factory }
+			AND = { root = { var:bsq_bidx = 18 } has_building = building_power_plant }
+			AND = { root = { var:bsq_bidx = 19 } has_building = building_iron_mine }
+			AND = { root = { var:bsq_bidx = 20 } has_building = building_coal_mine }
+			AND = { root = { var:bsq_bidx = 21 } has_building = building_lead_mine }
+			AND = { root = { var:bsq_bidx = 22 } has_building = building_sulfur_mine }
+			AND = { root = { var:bsq_bidx = 23 } has_building = building_gold_mine }
+			AND = { root = { var:bsq_bidx = 24 } has_building = building_copper_mine }
+			AND = { root = { var:bsq_bidx = 25 } has_building = building_logging_camp }
+			AND = { root = { var:bsq_bidx = 26 } has_building = building_fishing_wharf }
+			AND = { root = { var:bsq_bidx = 27 } has_building = building_whaling_station }
+			AND = { root = { var:bsq_bidx = 28 } has_building = building_oil_rig }
+			AND = { root = { var:bsq_bidx = 29 } has_building = building_wheat_farm }
+			AND = { root = { var:bsq_bidx = 30 } has_building = building_rice_farm }
+			AND = { root = { var:bsq_bidx = 31 } has_building = building_maize_farm }
+			AND = { root = { var:bsq_bidx = 32 } has_building = building_millet_farm }
+			AND = { root = { var:bsq_bidx = 33 } has_building = building_rye_farm }
+			AND = { root = { var:bsq_bidx = 34 } has_building = building_livestock_ranch }
+			AND = { root = { var:bsq_bidx = 35 } has_building = building_cotton_plantation }
+			AND = { root = { var:bsq_bidx = 36 } has_building = building_coffee_plantation }
+			AND = { root = { var:bsq_bidx = 37 } has_building = building_tea_plantation }
+			AND = { root = { var:bsq_bidx = 38 } has_building = building_tobacco_plantation }
+			AND = { root = { var:bsq_bidx = 39 } has_building = building_sugar_plantation }
+			AND = { root = { var:bsq_bidx = 40 } has_building = building_dye_plantation }
+			AND = { root = { var:bsq_bidx = 41 } has_building = building_opium_plantation }
+			AND = { root = { var:bsq_bidx = 42 } has_building = building_silk_plantation }
+			AND = { root = { var:bsq_bidx = 43 } has_building = building_banana_plantation }
+			AND = { root = { var:bsq_bidx = 44 } has_building = building_vineyard }
+			AND = { root = { var:bsq_bidx = 45 } has_building = building_rubber_plantation }
+			AND = { root = { var:bsq_bidx = 46 } has_building = building_railway }
+			AND = { root = { var:bsq_bidx = 47 } has_building = building_port }
+			AND = { root = { var:bsq_bidx = 48 } has_building = building_university }
+			AND = { root = { var:bsq_bidx = 49 } has_building = building_government_administration }
+			AND = { root = { var:bsq_bidx = 50 } has_building = building_construction_sector }
+			AND = { root = { var:bsq_bidx = 51 } has_building = building_barrack }
+			AND = { root = { var:bsq_bidx = 52 } has_building = building_naval_administration }
+		}
+	}
+}
+
+bsq_filter_no_bld_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_no_bld } }
+		OR = {
+			AND = { root = { var:bsq_bidx = 1 } NOT = { has_building = building_food_industry } }
+			AND = { root = { var:bsq_bidx = 2 } NOT = { has_building = building_textile_mill } }
+			AND = { root = { var:bsq_bidx = 3 } NOT = { has_building = building_furniture_manufactory } }
+			AND = { root = { var:bsq_bidx = 4 } NOT = { has_building = building_glassworks } }
+			AND = { root = { var:bsq_bidx = 5 } NOT = { has_building = building_tooling_workshop } }
+			AND = { root = { var:bsq_bidx = 6 } NOT = { has_building = building_paper_mill } }
+			AND = { root = { var:bsq_bidx = 7 } NOT = { has_building = building_chemical_plant } }
+			AND = { root = { var:bsq_bidx = 8 } NOT = { has_building = building_synthetics_plant } }
+			AND = { root = { var:bsq_bidx = 9 } NOT = { has_building = building_steel_mill } }
+			AND = { root = { var:bsq_bidx = 10 } NOT = { has_building = building_motor_industry } }
+			AND = { root = { var:bsq_bidx = 11 } NOT = { has_building = building_automotive_industry } }
+			AND = { root = { var:bsq_bidx = 12 } NOT = { has_building = building_shipyard } }
+			AND = { root = { var:bsq_bidx = 13 } NOT = { has_building = building_electrics_industry } }
+			AND = { root = { var:bsq_bidx = 14 } NOT = { has_building = building_arms_industry } }
+			AND = { root = { var:bsq_bidx = 15 } NOT = { has_building = building_artillery_foundry } }
+			AND = { root = { var:bsq_bidx = 16 } NOT = { has_building = building_munition_plant } }
+			AND = { root = { var:bsq_bidx = 17 } NOT = { has_building = building_explosives_factory } }
+			AND = { root = { var:bsq_bidx = 18 } NOT = { has_building = building_power_plant } }
+			AND = { root = { var:bsq_bidx = 19 } NOT = { has_building = building_iron_mine } }
+			AND = { root = { var:bsq_bidx = 20 } NOT = { has_building = building_coal_mine } }
+			AND = { root = { var:bsq_bidx = 21 } NOT = { has_building = building_lead_mine } }
+			AND = { root = { var:bsq_bidx = 22 } NOT = { has_building = building_sulfur_mine } }
+			AND = { root = { var:bsq_bidx = 23 } NOT = { has_building = building_gold_mine } }
+			AND = { root = { var:bsq_bidx = 24 } NOT = { has_building = building_copper_mine } }
+			AND = { root = { var:bsq_bidx = 25 } NOT = { has_building = building_logging_camp } }
+			AND = { root = { var:bsq_bidx = 26 } NOT = { has_building = building_fishing_wharf } }
+			AND = { root = { var:bsq_bidx = 27 } NOT = { has_building = building_whaling_station } }
+			AND = { root = { var:bsq_bidx = 28 } NOT = { has_building = building_oil_rig } }
+			AND = { root = { var:bsq_bidx = 29 } NOT = { has_building = building_wheat_farm } }
+			AND = { root = { var:bsq_bidx = 30 } NOT = { has_building = building_rice_farm } }
+			AND = { root = { var:bsq_bidx = 31 } NOT = { has_building = building_maize_farm } }
+			AND = { root = { var:bsq_bidx = 32 } NOT = { has_building = building_millet_farm } }
+			AND = { root = { var:bsq_bidx = 33 } NOT = { has_building = building_rye_farm } }
+			AND = { root = { var:bsq_bidx = 34 } NOT = { has_building = building_livestock_ranch } }
+			AND = { root = { var:bsq_bidx = 35 } NOT = { has_building = building_cotton_plantation } }
+			AND = { root = { var:bsq_bidx = 36 } NOT = { has_building = building_coffee_plantation } }
+			AND = { root = { var:bsq_bidx = 37 } NOT = { has_building = building_tea_plantation } }
+			AND = { root = { var:bsq_bidx = 38 } NOT = { has_building = building_tobacco_plantation } }
+			AND = { root = { var:bsq_bidx = 39 } NOT = { has_building = building_sugar_plantation } }
+			AND = { root = { var:bsq_bidx = 40 } NOT = { has_building = building_dye_plantation } }
+			AND = { root = { var:bsq_bidx = 41 } NOT = { has_building = building_opium_plantation } }
+			AND = { root = { var:bsq_bidx = 42 } NOT = { has_building = building_silk_plantation } }
+			AND = { root = { var:bsq_bidx = 43 } NOT = { has_building = building_banana_plantation } }
+			AND = { root = { var:bsq_bidx = 44 } NOT = { has_building = building_vineyard } }
+			AND = { root = { var:bsq_bidx = 45 } NOT = { has_building = building_rubber_plantation } }
+			AND = { root = { var:bsq_bidx = 46 } NOT = { has_building = building_railway } }
+			AND = { root = { var:bsq_bidx = 47 } NOT = { has_building = building_port } }
+			AND = { root = { var:bsq_bidx = 48 } NOT = { has_building = building_university } }
+			AND = { root = { var:bsq_bidx = 49 } NOT = { has_building = building_government_administration } }
+			AND = { root = { var:bsq_bidx = 50 } NOT = { has_building = building_construction_sector } }
+			AND = { root = { var:bsq_bidx = 51 } NOT = { has_building = building_barrack } }
+			AND = { root = { var:bsq_bidx = 52 } NOT = { has_building = building_naval_administration } }
+		}
+	}
+}
+
+bsq_filter_resource_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_resource } }
+		OR = {
+			AND = { root = { var:bsq_bidx = 1 } has_potential_resource = building_food_industry }
+			AND = { root = { var:bsq_bidx = 2 } has_potential_resource = building_textile_mill }
+			AND = { root = { var:bsq_bidx = 3 } has_potential_resource = building_furniture_manufactory }
+			AND = { root = { var:bsq_bidx = 4 } has_potential_resource = building_glassworks }
+			AND = { root = { var:bsq_bidx = 5 } has_potential_resource = building_tooling_workshop }
+			AND = { root = { var:bsq_bidx = 6 } has_potential_resource = building_paper_mill }
+			AND = { root = { var:bsq_bidx = 7 } has_potential_resource = building_chemical_plant }
+			AND = { root = { var:bsq_bidx = 8 } has_potential_resource = building_synthetics_plant }
+			AND = { root = { var:bsq_bidx = 9 } has_potential_resource = building_steel_mill }
+			AND = { root = { var:bsq_bidx = 10 } has_potential_resource = building_motor_industry }
+			AND = { root = { var:bsq_bidx = 11 } has_potential_resource = building_automotive_industry }
+			AND = { root = { var:bsq_bidx = 12 } has_potential_resource = building_shipyard }
+			AND = { root = { var:bsq_bidx = 13 } has_potential_resource = building_electrics_industry }
+			AND = { root = { var:bsq_bidx = 14 } has_potential_resource = building_arms_industry }
+			AND = { root = { var:bsq_bidx = 15 } has_potential_resource = building_artillery_foundry }
+			AND = { root = { var:bsq_bidx = 16 } has_potential_resource = building_munition_plant }
+			AND = { root = { var:bsq_bidx = 17 } has_potential_resource = building_explosives_factory }
+			AND = { root = { var:bsq_bidx = 18 } has_potential_resource = building_power_plant }
+			AND = { root = { var:bsq_bidx = 19 } has_potential_resource = building_iron_mine }
+			AND = { root = { var:bsq_bidx = 20 } has_potential_resource = building_coal_mine }
+			AND = { root = { var:bsq_bidx = 21 } has_potential_resource = building_lead_mine }
+			AND = { root = { var:bsq_bidx = 22 } has_potential_resource = building_sulfur_mine }
+			AND = { root = { var:bsq_bidx = 23 } has_potential_resource = building_gold_mine }
+			AND = { root = { var:bsq_bidx = 24 } has_potential_resource = building_copper_mine }
+			AND = { root = { var:bsq_bidx = 25 } has_potential_resource = building_logging_camp }
+			AND = { root = { var:bsq_bidx = 26 } has_potential_resource = building_fishing_wharf }
+			AND = { root = { var:bsq_bidx = 27 } has_potential_resource = building_whaling_station }
+			AND = { root = { var:bsq_bidx = 28 } has_potential_resource = building_oil_rig }
+			AND = { root = { var:bsq_bidx = 29 } has_potential_resource = building_wheat_farm }
+			AND = { root = { var:bsq_bidx = 30 } has_potential_resource = building_rice_farm }
+			AND = { root = { var:bsq_bidx = 31 } has_potential_resource = building_maize_farm }
+			AND = { root = { var:bsq_bidx = 32 } has_potential_resource = building_millet_farm }
+			AND = { root = { var:bsq_bidx = 33 } has_potential_resource = building_rye_farm }
+			AND = { root = { var:bsq_bidx = 34 } has_potential_resource = building_livestock_ranch }
+			AND = { root = { var:bsq_bidx = 35 } has_potential_resource = building_cotton_plantation }
+			AND = { root = { var:bsq_bidx = 36 } has_potential_resource = building_coffee_plantation }
+			AND = { root = { var:bsq_bidx = 37 } has_potential_resource = building_tea_plantation }
+			AND = { root = { var:bsq_bidx = 38 } has_potential_resource = building_tobacco_plantation }
+			AND = { root = { var:bsq_bidx = 39 } has_potential_resource = building_sugar_plantation }
+			AND = { root = { var:bsq_bidx = 40 } has_potential_resource = building_dye_plantation }
+			AND = { root = { var:bsq_bidx = 41 } has_potential_resource = building_opium_plantation }
+			AND = { root = { var:bsq_bidx = 42 } has_potential_resource = building_silk_plantation }
+			AND = { root = { var:bsq_bidx = 43 } has_potential_resource = building_banana_plantation }
+			AND = { root = { var:bsq_bidx = 44 } has_potential_resource = building_vineyard }
+			AND = { root = { var:bsq_bidx = 45 } has_potential_resource = building_rubber_plantation }
+			AND = { root = { var:bsq_bidx = 46 } has_potential_resource = building_railway }
+			AND = { root = { var:bsq_bidx = 47 } has_potential_resource = building_port }
+			AND = { root = { var:bsq_bidx = 48 } has_potential_resource = building_university }
+			AND = { root = { var:bsq_bidx = 49 } has_potential_resource = building_government_administration }
+			AND = { root = { var:bsq_bidx = 50 } has_potential_resource = building_construction_sector }
+			AND = { root = { var:bsq_bidx = 51 } has_potential_resource = building_barrack }
+			AND = { root = { var:bsq_bidx = 52 } has_potential_resource = building_naval_administration }
+		}
+	}
+}
+
+bsq_filter_not_building_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_not_building } }
+		OR = {
+			AND = { root = { var:bsq_bidx = 1 } NOT = { any_scope_building = { is_building_type = building_food_industry is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 2 } NOT = { any_scope_building = { is_building_type = building_textile_mill is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 3 } NOT = { any_scope_building = { is_building_type = building_furniture_manufactory is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 4 } NOT = { any_scope_building = { is_building_type = building_glassworks is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 5 } NOT = { any_scope_building = { is_building_type = building_tooling_workshop is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 6 } NOT = { any_scope_building = { is_building_type = building_paper_mill is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 7 } NOT = { any_scope_building = { is_building_type = building_chemical_plant is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 8 } NOT = { any_scope_building = { is_building_type = building_synthetics_plant is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 9 } NOT = { any_scope_building = { is_building_type = building_steel_mill is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 10 } NOT = { any_scope_building = { is_building_type = building_motor_industry is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 11 } NOT = { any_scope_building = { is_building_type = building_automotive_industry is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 12 } NOT = { any_scope_building = { is_building_type = building_shipyard is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 13 } NOT = { any_scope_building = { is_building_type = building_electrics_industry is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 14 } NOT = { any_scope_building = { is_building_type = building_arms_industry is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 15 } NOT = { any_scope_building = { is_building_type = building_artillery_foundry is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 16 } NOT = { any_scope_building = { is_building_type = building_munition_plant is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 17 } NOT = { any_scope_building = { is_building_type = building_explosives_factory is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 18 } NOT = { any_scope_building = { is_building_type = building_power_plant is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 19 } NOT = { any_scope_building = { is_building_type = building_iron_mine is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 20 } NOT = { any_scope_building = { is_building_type = building_coal_mine is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 21 } NOT = { any_scope_building = { is_building_type = building_lead_mine is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 22 } NOT = { any_scope_building = { is_building_type = building_sulfur_mine is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 23 } NOT = { any_scope_building = { is_building_type = building_gold_mine is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 24 } NOT = { any_scope_building = { is_building_type = building_copper_mine is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 25 } NOT = { any_scope_building = { is_building_type = building_logging_camp is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 26 } NOT = { any_scope_building = { is_building_type = building_fishing_wharf is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 27 } NOT = { any_scope_building = { is_building_type = building_whaling_station is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 28 } NOT = { any_scope_building = { is_building_type = building_oil_rig is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 29 } NOT = { any_scope_building = { is_building_type = building_wheat_farm is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 30 } NOT = { any_scope_building = { is_building_type = building_rice_farm is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 31 } NOT = { any_scope_building = { is_building_type = building_maize_farm is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 32 } NOT = { any_scope_building = { is_building_type = building_millet_farm is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 33 } NOT = { any_scope_building = { is_building_type = building_rye_farm is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 34 } NOT = { any_scope_building = { is_building_type = building_livestock_ranch is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 35 } NOT = { any_scope_building = { is_building_type = building_cotton_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 36 } NOT = { any_scope_building = { is_building_type = building_coffee_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 37 } NOT = { any_scope_building = { is_building_type = building_tea_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 38 } NOT = { any_scope_building = { is_building_type = building_tobacco_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 39 } NOT = { any_scope_building = { is_building_type = building_sugar_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 40 } NOT = { any_scope_building = { is_building_type = building_dye_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 41 } NOT = { any_scope_building = { is_building_type = building_opium_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 42 } NOT = { any_scope_building = { is_building_type = building_silk_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 43 } NOT = { any_scope_building = { is_building_type = building_banana_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 44 } NOT = { any_scope_building = { is_building_type = building_vineyard is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 45 } NOT = { any_scope_building = { is_building_type = building_rubber_plantation is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 46 } NOT = { any_scope_building = { is_building_type = building_railway is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 47 } NOT = { any_scope_building = { is_building_type = building_port is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 48 } NOT = { any_scope_building = { is_building_type = building_university is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 49 } NOT = { any_scope_building = { is_building_type = building_government_administration is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 50 } NOT = { any_scope_building = { is_building_type = building_construction_sector is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 51 } NOT = { any_scope_building = { is_building_type = building_barrack is_under_construction = yes } } }
+			AND = { root = { var:bsq_bidx = 52 } NOT = { any_scope_building = { is_building_type = building_naval_administration is_under_construction = yes } } }
+		}
+	}
+}
+
+bsq_filter_arable_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_arable } }
+		free_arable_land >= 5
+	}
+}
+
+bsq_filter_market_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_market } }
+		market_access >= 0.9
+	}
+}
+
+bsq_filter_min_pop_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_min_pop } }
+		state_population >= bsq_min_pop_abs_sv
+	}
+}
+
+bsq_filter_lv_cap_ok = {
+	trigger_if = {
+		limit = { root = { has_variable = bsq_f_lv_cap } }
+		bsq_cur_level_sv < root.var:bsq_lv_cap
+	}
+}
+
+bsq_state_matches_filters = {
+	owner = root
+	NOT = { root = { is_target_in_variable_list = { name = bsq_excluded target = prev } } }
+	bsq_filter_can_build_ok = yes
+	bsq_filter_incorporated_ok = yes
+	bsq_filter_homeland_ok = yes
+	bsq_filter_coastal_ok = yes
+	bsq_filter_no_capital_ok = yes
+	bsq_filter_has_bld_ok = yes
+	bsq_filter_no_bld_ok = yes
+	bsq_filter_resource_ok = yes
+	bsq_filter_not_building_ok = yes
+	bsq_filter_arable_ok = yes
+	bsq_filter_market_ok = yes
+	bsq_filter_min_pop_ok = yes
+	bsq_filter_lv_cap_ok = yes
+}
+
+# Hard check at build time whatever the filters say (start_building_construction may not honour `possible`).
+bsq_can_build_selected = {
+	OR = {
+		AND = { root = { var:bsq_bidx = 1 } can_construct_building = building_food_industry }
+		AND = { root = { var:bsq_bidx = 2 } can_construct_building = building_textile_mill }
+		AND = { root = { var:bsq_bidx = 3 } can_construct_building = building_furniture_manufactory }
+		AND = { root = { var:bsq_bidx = 4 } can_construct_building = building_glassworks }
+		AND = { root = { var:bsq_bidx = 5 } can_construct_building = building_tooling_workshop }
+		AND = { root = { var:bsq_bidx = 6 } can_construct_building = building_paper_mill }
+		AND = { root = { var:bsq_bidx = 7 } can_construct_building = building_chemical_plant }
+		AND = { root = { var:bsq_bidx = 8 } can_construct_building = building_synthetics_plant }
+		AND = { root = { var:bsq_bidx = 9 } can_construct_building = building_steel_mill }
+		AND = { root = { var:bsq_bidx = 10 } can_construct_building = building_motor_industry }
+		AND = { root = { var:bsq_bidx = 11 } can_construct_building = building_automotive_industry }
+		AND = { root = { var:bsq_bidx = 12 } can_construct_building = building_shipyard }
+		AND = { root = { var:bsq_bidx = 13 } can_construct_building = building_electrics_industry }
+		AND = { root = { var:bsq_bidx = 14 } can_construct_building = building_arms_industry }
+		AND = { root = { var:bsq_bidx = 15 } can_construct_building = building_artillery_foundry }
+		AND = { root = { var:bsq_bidx = 16 } can_construct_building = building_munition_plant }
+		AND = { root = { var:bsq_bidx = 17 } can_construct_building = building_explosives_factory }
+		AND = { root = { var:bsq_bidx = 18 } can_construct_building = building_power_plant }
+		AND = { root = { var:bsq_bidx = 19 } can_construct_building = building_iron_mine }
+		AND = { root = { var:bsq_bidx = 20 } can_construct_building = building_coal_mine }
+		AND = { root = { var:bsq_bidx = 21 } can_construct_building = building_lead_mine }
+		AND = { root = { var:bsq_bidx = 22 } can_construct_building = building_sulfur_mine }
+		AND = { root = { var:bsq_bidx = 23 } can_construct_building = building_gold_mine }
+		AND = { root = { var:bsq_bidx = 24 } can_construct_building = building_copper_mine }
+		AND = { root = { var:bsq_bidx = 25 } can_construct_building = building_logging_camp }
+		AND = { root = { var:bsq_bidx = 26 } can_construct_building = building_fishing_wharf }
+		AND = { root = { var:bsq_bidx = 27 } can_construct_building = building_whaling_station }
+		AND = { root = { var:bsq_bidx = 28 } can_construct_building = building_oil_rig }
+		AND = { root = { var:bsq_bidx = 29 } can_construct_building = building_wheat_farm }
+		AND = { root = { var:bsq_bidx = 30 } can_construct_building = building_rice_farm }
+		AND = { root = { var:bsq_bidx = 31 } can_construct_building = building_maize_farm }
+		AND = { root = { var:bsq_bidx = 32 } can_construct_building = building_millet_farm }
+		AND = { root = { var:bsq_bidx = 33 } can_construct_building = building_rye_farm }
+		AND = { root = { var:bsq_bidx = 34 } can_construct_building = building_livestock_ranch }
+		AND = { root = { var:bsq_bidx = 35 } can_construct_building = building_cotton_plantation }
+		AND = { root = { var:bsq_bidx = 36 } can_construct_building = building_coffee_plantation }
+		AND = { root = { var:bsq_bidx = 37 } can_construct_building = building_tea_plantation }
+		AND = { root = { var:bsq_bidx = 38 } can_construct_building = building_tobacco_plantation }
+		AND = { root = { var:bsq_bidx = 39 } can_construct_building = building_sugar_plantation }
+		AND = { root = { var:bsq_bidx = 40 } can_construct_building = building_dye_plantation }
+		AND = { root = { var:bsq_bidx = 41 } can_construct_building = building_opium_plantation }
+		AND = { root = { var:bsq_bidx = 42 } can_construct_building = building_silk_plantation }
+		AND = { root = { var:bsq_bidx = 43 } can_construct_building = building_banana_plantation }
+		AND = { root = { var:bsq_bidx = 44 } can_construct_building = building_vineyard }
+		AND = { root = { var:bsq_bidx = 45 } can_construct_building = building_rubber_plantation }
+		AND = { root = { var:bsq_bidx = 46 } can_construct_building = building_railway }
+		AND = { root = { var:bsq_bidx = 47 } can_construct_building = building_port }
+		AND = { root = { var:bsq_bidx = 48 } can_construct_building = building_university }
+		AND = { root = { var:bsq_bidx = 49 } can_construct_building = building_government_administration }
+		AND = { root = { var:bsq_bidx = 50 } can_construct_building = building_construction_sector }
+		AND = { root = { var:bsq_bidx = 51 } can_construct_building = building_barrack }
+		AND = { root = { var:bsq_bidx = 52 } can_construct_building = building_naval_administration }
+	}
+}

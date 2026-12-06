@@ -1,0 +1,10 @@
+{
+  "name": "Debt Payoff Monitor (DPM)",
+  "id": "debt_payoff_monitor",
+  "version": "0.3.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Outliner item: is borrowing paying off? Tax revenue growth vs interest payments, credit usage.",
+  "tags": ["GUI", "Utilities"],
+  "relationships": [],
+  "game_custom_data": { "multiplayer_synchronized": true }
+}

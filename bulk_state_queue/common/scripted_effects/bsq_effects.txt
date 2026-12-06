@@ -1,0 +1,616 @@
+﻿# BSQ scripted effects.
+
+# Country scope. Defaults on first use.
+bsq_init_effect = {
+	if = { limit = { NOT = { has_variable = bsq_bidx } } set_variable = { name = bsq_bidx value = 1 } }
+	if = { limit = { NOT = { has_variable = bsq_levels } } set_variable = { name = bsq_levels value = 1 } }
+	if = { limit = { NOT = { has_variable = bsq_min_pop } } set_variable = { name = bsq_min_pop value = 1 } }
+	if = { limit = { NOT = { has_variable = bsq_lv_cap } } set_variable = { name = bsq_lv_cap value = 10 } }
+	if = { limit = { NOT = { has_variable = bsq_fund } } set_variable = { name = bsq_fund value = 1 } }
+	if = { limit = { NOT = { has_variable = bsq_lvmode } } set_variable = { name = bsq_lvmode value = 1 } }
+	if = { limit = { NOT = { has_variable = bsq_sort } } set_variable = { name = bsq_sort value = 1 } }
+	if = { limit = { NOT = { has_variable = bsq_initialized } }
+		set_variable = bsq_initialized
+		set_variable = bsq_f_can_build
+	}
+}
+
+# Country scope. Rebuilds bsq_candidates from the filters (sorted if asked), drops
+# selected states that no longer match.
+bsq_apply_filter_effect = {
+	bsq_init_effect = yes
+	clear_variable_list = bsq_candidates
+	if = {
+		limit = { var:bsq_sort = 1 }
+		every_scope_state = {
+			limit = { bsq_state_matches_filters = yes }
+			save_temporary_scope_as = bsq_s
+			root = { add_to_variable_list = { name = bsq_candidates target = scope:bsq_s } }
+		}
+	}
+	else_if = {
+		limit = { var:bsq_sort = 2 }
+		ordered_scope_state = {
+			limit = { bsq_state_matches_filters = yes }
+			order_by = bsq_sort_pop_sv
+			min = 0
+			max = 999
+			check_range_bounds = no
+			save_temporary_scope_as = bsq_s
+			root = { add_to_variable_list = { name = bsq_candidates target = scope:bsq_s } }
+		}
+	}
+	else_if = {
+		limit = { var:bsq_sort = 3 }
+		ordered_scope_state = {
+			limit = { bsq_state_matches_filters = yes }
+			order_by = bsq_sort_gdp_sv
+			min = 0
+			max = 999
+			check_range_bounds = no
+			save_temporary_scope_as = bsq_s
+			root = { add_to_variable_list = { name = bsq_candidates target = scope:bsq_s } }
+		}
+	}
+	else_if = {
+		limit = { var:bsq_sort = 4 }
+		ordered_scope_state = {
+			limit = { bsq_state_matches_filters = yes }
+			order_by = bsq_sort_lowlv_sv
+			min = 0
+			max = 999
+			check_range_bounds = no
+			save_temporary_scope_as = bsq_s
+			root = { add_to_variable_list = { name = bsq_candidates target = scope:bsq_s } }
+		}
+	}
+	every_in_list = {
+		variable = bsq_selected
+		limit = { NOT = { root = { is_target_in_variable_list = { name = bsq_candidates target = prev } } } }
+		save_temporary_scope_as = bsq_s
+		root = { remove_list_variable = { name = bsq_selected target = scope:bsq_s } }
+	}
+}
+
+# State scope, root = country. Queues levels of $B$ by root.var:bsq_fund / bsq_lvmode.
+bsq_queue_levels_effect = {
+	set_local_variable = { name = bsq_left value = root.var:bsq_levels }
+	if = {
+		limit = { root = { var:bsq_lvmode = 2 } }
+		change_local_variable = { name = bsq_left subtract = bsq_cur_level_sv }
+	}
+	if = {
+		limit = { root = { var:bsq_fund = 1 } }
+		while = {
+			limit = { local_var:bsq_left > 0 }
+			start_building_construction = $B$
+			change_local_variable = { name = bsq_left subtract = 1 }
+		}
+	}
+	else_if = {
+		limit = { root = { var:bsq_fund = 2 } }
+		while = {
+			limit = { local_var:bsq_left > 0 }
+			start_privately_funded_building_construction = $B$
+			change_local_variable = { name = bsq_left subtract = 1 }
+		}
+	}
+	else_if = {
+		# Instant (cheat). EXPERIMENTAL: assumes create_building's level is the resulting level.
+		limit = { root = { var:bsq_fund = 3 } local_var:bsq_left > 0 }
+		set_local_variable = { name = bsq_total value = bsq_cur_level_sv }
+		change_local_variable = { name = bsq_total add = local_var:bsq_left }
+		create_building = {
+			building = $B$
+			level = local_var:bsq_total
+		}
+	}
+}
+
+# State scope, root = country.
+bsq_queue_selected_building_effect = {
+	if = {
+		limit = { owner = root bsq_can_build_selected = yes }
+		if = { limit = { root = { var:bsq_bidx = 1 } } bsq_queue_levels_effect = { B = building_food_industry } }
+		else_if = { limit = { root = { var:bsq_bidx = 2 } } bsq_queue_levels_effect = { B = building_textile_mill } }
+		else_if = { limit = { root = { var:bsq_bidx = 3 } } bsq_queue_levels_effect = { B = building_furniture_manufactory } }
+		else_if = { limit = { root = { var:bsq_bidx = 4 } } bsq_queue_levels_effect = { B = building_glassworks } }
+		else_if = { limit = { root = { var:bsq_bidx = 5 } } bsq_queue_levels_effect = { B = building_tooling_workshop } }
+		else_if = { limit = { root = { var:bsq_bidx = 6 } } bsq_queue_levels_effect = { B = building_paper_mill } }
+		else_if = { limit = { root = { var:bsq_bidx = 7 } } bsq_queue_levels_effect = { B = building_chemical_plant } }
+		else_if = { limit = { root = { var:bsq_bidx = 8 } } bsq_queue_levels_effect = { B = building_synthetics_plant } }
+		else_if = { limit = { root = { var:bsq_bidx = 9 } } bsq_queue_levels_effect = { B = building_steel_mill } }
+		else_if = { limit = { root = { var:bsq_bidx = 10 } } bsq_queue_levels_effect = { B = building_motor_industry } }
+		else_if = { limit = { root = { var:bsq_bidx = 11 } } bsq_queue_levels_effect = { B = building_automotive_industry } }
+		else_if = { limit = { root = { var:bsq_bidx = 12 } } bsq_queue_levels_effect = { B = building_shipyard } }
+		else_if = { limit = { root = { var:bsq_bidx = 13 } } bsq_queue_levels_effect = { B = building_electrics_industry } }
+		else_if = { limit = { root = { var:bsq_bidx = 14 } } bsq_queue_levels_effect = { B = building_arms_industry } }
+		else_if = { limit = { root = { var:bsq_bidx = 15 } } bsq_queue_levels_effect = { B = building_artillery_foundry } }
+		else_if = { limit = { root = { var:bsq_bidx = 16 } } bsq_queue_levels_effect = { B = building_munition_plant } }
+		else_if = { limit = { root = { var:bsq_bidx = 17 } } bsq_queue_levels_effect = { B = building_explosives_factory } }
+		else_if = { limit = { root = { var:bsq_bidx = 18 } } bsq_queue_levels_effect = { B = building_power_plant } }
+		else_if = { limit = { root = { var:bsq_bidx = 19 } } bsq_queue_levels_effect = { B = building_iron_mine } }
+		else_if = { limit = { root = { var:bsq_bidx = 20 } } bsq_queue_levels_effect = { B = building_coal_mine } }
+		else_if = { limit = { root = { var:bsq_bidx = 21 } } bsq_queue_levels_effect = { B = building_lead_mine } }
+		else_if = { limit = { root = { var:bsq_bidx = 22 } } bsq_queue_levels_effect = { B = building_sulfur_mine } }
+		else_if = { limit = { root = { var:bsq_bidx = 23 } } bsq_queue_levels_effect = { B = building_gold_mine } }
+		else_if = { limit = { root = { var:bsq_bidx = 24 } } bsq_queue_levels_effect = { B = building_copper_mine } }
+		else_if = { limit = { root = { var:bsq_bidx = 25 } } bsq_queue_levels_effect = { B = building_logging_camp } }
+		else_if = { limit = { root = { var:bsq_bidx = 26 } } bsq_queue_levels_effect = { B = building_fishing_wharf } }
+		else_if = { limit = { root = { var:bsq_bidx = 27 } } bsq_queue_levels_effect = { B = building_whaling_station } }
+		else_if = { limit = { root = { var:bsq_bidx = 28 } } bsq_queue_levels_effect = { B = building_oil_rig } }
+		else_if = { limit = { root = { var:bsq_bidx = 29 } } bsq_queue_levels_effect = { B = building_wheat_farm } }
+		else_if = { limit = { root = { var:bsq_bidx = 30 } } bsq_queue_levels_effect = { B = building_rice_farm } }
+		else_if = { limit = { root = { var:bsq_bidx = 31 } } bsq_queue_levels_effect = { B = building_maize_farm } }
+		else_if = { limit = { root = { var:bsq_bidx = 32 } } bsq_queue_levels_effect = { B = building_millet_farm } }
+		else_if = { limit = { root = { var:bsq_bidx = 33 } } bsq_queue_levels_effect = { B = building_rye_farm } }
+		else_if = { limit = { root = { var:bsq_bidx = 34 } } bsq_queue_levels_effect = { B = building_livestock_ranch } }
+		else_if = { limit = { root = { var:bsq_bidx = 35 } } bsq_queue_levels_effect = { B = building_cotton_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 36 } } bsq_queue_levels_effect = { B = building_coffee_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 37 } } bsq_queue_levels_effect = { B = building_tea_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 38 } } bsq_queue_levels_effect = { B = building_tobacco_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 39 } } bsq_queue_levels_effect = { B = building_sugar_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 40 } } bsq_queue_levels_effect = { B = building_dye_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 41 } } bsq_queue_levels_effect = { B = building_opium_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 42 } } bsq_queue_levels_effect = { B = building_silk_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 43 } } bsq_queue_levels_effect = { B = building_banana_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 44 } } bsq_queue_levels_effect = { B = building_vineyard } }
+		else_if = { limit = { root = { var:bsq_bidx = 45 } } bsq_queue_levels_effect = { B = building_rubber_plantation } }
+		else_if = { limit = { root = { var:bsq_bidx = 46 } } bsq_queue_levels_effect = { B = building_railway } }
+		else_if = { limit = { root = { var:bsq_bidx = 47 } } bsq_queue_levels_effect = { B = building_port } }
+		else_if = { limit = { root = { var:bsq_bidx = 48 } } bsq_queue_levels_effect = { B = building_university } }
+		else_if = { limit = { root = { var:bsq_bidx = 49 } } bsq_queue_levels_effect = { B = building_government_administration } }
+		else_if = { limit = { root = { var:bsq_bidx = 50 } } bsq_queue_levels_effect = { B = building_construction_sector } }
+		else_if = { limit = { root = { var:bsq_bidx = 51 } } bsq_queue_levels_effect = { B = building_barrack } }
+		else_if = { limit = { root = { var:bsq_bidx = 52 } } bsq_queue_levels_effect = { B = building_naval_administration } }
+	}
+}
+
+# Country scope. The main action.
+bsq_build_effect = {
+	bsq_init_effect = yes
+	every_in_list = {
+		variable = bsq_selected
+		bsq_queue_selected_building_effect = yes
+	}
+	bsq_apply_filter_effect = yes
+}
+
+bsq_bidx_step_effect = {
+	bsq_init_effect = yes
+	change_variable = { name = bsq_bidx add = $STEP$ }
+	if = { limit = { var:bsq_bidx > 52 } change_variable = { name = bsq_bidx subtract = 52 } }
+	if = { limit = { var:bsq_bidx < 1 } change_variable = { name = bsq_bidx add = 52 } }
+	bsq_apply_filter_effect = yes
+}
+bsq_bidx_set_effect = {
+	bsq_init_effect = yes
+	set_variable = { name = bsq_bidx value = $I$ }
+	bsq_apply_filter_effect = yes
+}
+bsq_levels_step_effect = {
+	bsq_init_effect = yes
+	change_variable = { name = bsq_levels add = $STEP$ }
+	clamp_variable = { name = bsq_levels min = 1 max = 100 }
+	bsq_apply_filter_effect = yes
+}
+bsq_min_pop_step_effect = {
+	bsq_init_effect = yes
+	change_variable = { name = bsq_min_pop add = $STEP$ }
+	clamp_variable = { name = bsq_min_pop min = 0 max = 200 }
+	bsq_apply_filter_effect = yes
+}
+bsq_lv_cap_step_effect = {
+	bsq_init_effect = yes
+	change_variable = { name = bsq_lv_cap add = $STEP$ }
+	clamp_variable = { name = bsq_lv_cap min = 1 max = 300 }
+	bsq_apply_filter_effect = yes
+}
+bsq_fund_cycle_effect = {
+	bsq_init_effect = yes
+	change_variable = { name = bsq_fund add = 1 }
+	if = { limit = { var:bsq_fund > 3 } set_variable = { name = bsq_fund value = 1 } }
+	bsq_apply_filter_effect = yes
+}
+bsq_lvmode_cycle_effect = {
+	bsq_init_effect = yes
+	change_variable = { name = bsq_lvmode add = 1 }
+	if = { limit = { var:bsq_lvmode > 2 } set_variable = { name = bsq_lvmode value = 1 } }
+	bsq_apply_filter_effect = yes
+}
+bsq_sort_cycle_effect = {
+	bsq_init_effect = yes
+	change_variable = { name = bsq_sort add = 1 }
+	if = { limit = { var:bsq_sort > 4 } set_variable = { name = bsq_sort value = 1 } }
+	bsq_apply_filter_effect = yes
+}
+
+bsq_preset_save_1_effect = {
+	bsq_init_effect = yes
+	set_variable = bsq_p1_used
+	set_variable = { name = bsq_p1_bidx value = var:bsq_bidx }
+	set_variable = { name = bsq_p1_levels value = var:bsq_levels }
+	set_variable = { name = bsq_p1_min_pop value = var:bsq_min_pop }
+	set_variable = { name = bsq_p1_lv_cap value = var:bsq_lv_cap }
+	set_variable = { name = bsq_p1_fund value = var:bsq_fund }
+	set_variable = { name = bsq_p1_lvmode value = var:bsq_lvmode }
+	set_variable = { name = bsq_p1_sort value = var:bsq_sort }
+	if = { limit = { has_variable = bsq_f_can_build } set_variable = bsq_p1_f_can_build }
+	else = { remove_variable = bsq_p1_f_can_build }
+	if = { limit = { has_variable = bsq_f_incorporated } set_variable = bsq_p1_f_incorporated }
+	else = { remove_variable = bsq_p1_f_incorporated }
+	if = { limit = { has_variable = bsq_f_homeland } set_variable = bsq_p1_f_homeland }
+	else = { remove_variable = bsq_p1_f_homeland }
+	if = { limit = { has_variable = bsq_f_coastal } set_variable = bsq_p1_f_coastal }
+	else = { remove_variable = bsq_p1_f_coastal }
+	if = { limit = { has_variable = bsq_f_no_capital } set_variable = bsq_p1_f_no_capital }
+	else = { remove_variable = bsq_p1_f_no_capital }
+	if = { limit = { has_variable = bsq_f_has_bld } set_variable = bsq_p1_f_has_bld }
+	else = { remove_variable = bsq_p1_f_has_bld }
+	if = { limit = { has_variable = bsq_f_no_bld } set_variable = bsq_p1_f_no_bld }
+	else = { remove_variable = bsq_p1_f_no_bld }
+	if = { limit = { has_variable = bsq_f_resource } set_variable = bsq_p1_f_resource }
+	else = { remove_variable = bsq_p1_f_resource }
+	if = { limit = { has_variable = bsq_f_not_building } set_variable = bsq_p1_f_not_building }
+	else = { remove_variable = bsq_p1_f_not_building }
+	if = { limit = { has_variable = bsq_f_arable } set_variable = bsq_p1_f_arable }
+	else = { remove_variable = bsq_p1_f_arable }
+	if = { limit = { has_variable = bsq_f_market } set_variable = bsq_p1_f_market }
+	else = { remove_variable = bsq_p1_f_market }
+	if = { limit = { has_variable = bsq_f_min_pop } set_variable = bsq_p1_f_min_pop }
+	else = { remove_variable = bsq_p1_f_min_pop }
+	if = { limit = { has_variable = bsq_f_lv_cap } set_variable = bsq_p1_f_lv_cap }
+	else = { remove_variable = bsq_p1_f_lv_cap }
+}
+bsq_preset_load_1_effect = {
+	bsq_init_effect = yes
+	if = {
+		limit = { has_variable = bsq_p1_used }
+		set_variable = { name = bsq_bidx value = var:bsq_p1_bidx }
+		set_variable = { name = bsq_levels value = var:bsq_p1_levels }
+		set_variable = { name = bsq_min_pop value = var:bsq_p1_min_pop }
+		set_variable = { name = bsq_lv_cap value = var:bsq_p1_lv_cap }
+		set_variable = { name = bsq_fund value = var:bsq_p1_fund }
+		set_variable = { name = bsq_lvmode value = var:bsq_p1_lvmode }
+		set_variable = { name = bsq_sort value = var:bsq_p1_sort }
+		if = { limit = { has_variable = bsq_p1_f_can_build } set_variable = bsq_f_can_build }
+		else = { remove_variable = bsq_f_can_build }
+		if = { limit = { has_variable = bsq_p1_f_incorporated } set_variable = bsq_f_incorporated }
+		else = { remove_variable = bsq_f_incorporated }
+		if = { limit = { has_variable = bsq_p1_f_homeland } set_variable = bsq_f_homeland }
+		else = { remove_variable = bsq_f_homeland }
+		if = { limit = { has_variable = bsq_p1_f_coastal } set_variable = bsq_f_coastal }
+		else = { remove_variable = bsq_f_coastal }
+		if = { limit = { has_variable = bsq_p1_f_no_capital } set_variable = bsq_f_no_capital }
+		else = { remove_variable = bsq_f_no_capital }
+		if = { limit = { has_variable = bsq_p1_f_has_bld } set_variable = bsq_f_has_bld }
+		else = { remove_variable = bsq_f_has_bld }
+		if = { limit = { has_variable = bsq_p1_f_no_bld } set_variable = bsq_f_no_bld }
+		else = { remove_variable = bsq_f_no_bld }
+		if = { limit = { has_variable = bsq_p1_f_resource } set_variable = bsq_f_resource }
+		else = { remove_variable = bsq_f_resource }
+		if = { limit = { has_variable = bsq_p1_f_not_building } set_variable = bsq_f_not_building }
+		else = { remove_variable = bsq_f_not_building }
+		if = { limit = { has_variable = bsq_p1_f_arable } set_variable = bsq_f_arable }
+		else = { remove_variable = bsq_f_arable }
+		if = { limit = { has_variable = bsq_p1_f_market } set_variable = bsq_f_market }
+		else = { remove_variable = bsq_f_market }
+		if = { limit = { has_variable = bsq_p1_f_min_pop } set_variable = bsq_f_min_pop }
+		else = { remove_variable = bsq_f_min_pop }
+		if = { limit = { has_variable = bsq_p1_f_lv_cap } set_variable = bsq_f_lv_cap }
+		else = { remove_variable = bsq_f_lv_cap }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_preset_save_2_effect = {
+	bsq_init_effect = yes
+	set_variable = bsq_p2_used
+	set_variable = { name = bsq_p2_bidx value = var:bsq_bidx }
+	set_variable = { name = bsq_p2_levels value = var:bsq_levels }
+	set_variable = { name = bsq_p2_min_pop value = var:bsq_min_pop }
+	set_variable = { name = bsq_p2_lv_cap value = var:bsq_lv_cap }
+	set_variable = { name = bsq_p2_fund value = var:bsq_fund }
+	set_variable = { name = bsq_p2_lvmode value = var:bsq_lvmode }
+	set_variable = { name = bsq_p2_sort value = var:bsq_sort }
+	if = { limit = { has_variable = bsq_f_can_build } set_variable = bsq_p2_f_can_build }
+	else = { remove_variable = bsq_p2_f_can_build }
+	if = { limit = { has_variable = bsq_f_incorporated } set_variable = bsq_p2_f_incorporated }
+	else = { remove_variable = bsq_p2_f_incorporated }
+	if = { limit = { has_variable = bsq_f_homeland } set_variable = bsq_p2_f_homeland }
+	else = { remove_variable = bsq_p2_f_homeland }
+	if = { limit = { has_variable = bsq_f_coastal } set_variable = bsq_p2_f_coastal }
+	else = { remove_variable = bsq_p2_f_coastal }
+	if = { limit = { has_variable = bsq_f_no_capital } set_variable = bsq_p2_f_no_capital }
+	else = { remove_variable = bsq_p2_f_no_capital }
+	if = { limit = { has_variable = bsq_f_has_bld } set_variable = bsq_p2_f_has_bld }
+	else = { remove_variable = bsq_p2_f_has_bld }
+	if = { limit = { has_variable = bsq_f_no_bld } set_variable = bsq_p2_f_no_bld }
+	else = { remove_variable = bsq_p2_f_no_bld }
+	if = { limit = { has_variable = bsq_f_resource } set_variable = bsq_p2_f_resource }
+	else = { remove_variable = bsq_p2_f_resource }
+	if = { limit = { has_variable = bsq_f_not_building } set_variable = bsq_p2_f_not_building }
+	else = { remove_variable = bsq_p2_f_not_building }
+	if = { limit = { has_variable = bsq_f_arable } set_variable = bsq_p2_f_arable }
+	else = { remove_variable = bsq_p2_f_arable }
+	if = { limit = { has_variable = bsq_f_market } set_variable = bsq_p2_f_market }
+	else = { remove_variable = bsq_p2_f_market }
+	if = { limit = { has_variable = bsq_f_min_pop } set_variable = bsq_p2_f_min_pop }
+	else = { remove_variable = bsq_p2_f_min_pop }
+	if = { limit = { has_variable = bsq_f_lv_cap } set_variable = bsq_p2_f_lv_cap }
+	else = { remove_variable = bsq_p2_f_lv_cap }
+}
+bsq_preset_load_2_effect = {
+	bsq_init_effect = yes
+	if = {
+		limit = { has_variable = bsq_p2_used }
+		set_variable = { name = bsq_bidx value = var:bsq_p2_bidx }
+		set_variable = { name = bsq_levels value = var:bsq_p2_levels }
+		set_variable = { name = bsq_min_pop value = var:bsq_p2_min_pop }
+		set_variable = { name = bsq_lv_cap value = var:bsq_p2_lv_cap }
+		set_variable = { name = bsq_fund value = var:bsq_p2_fund }
+		set_variable = { name = bsq_lvmode value = var:bsq_p2_lvmode }
+		set_variable = { name = bsq_sort value = var:bsq_p2_sort }
+		if = { limit = { has_variable = bsq_p2_f_can_build } set_variable = bsq_f_can_build }
+		else = { remove_variable = bsq_f_can_build }
+		if = { limit = { has_variable = bsq_p2_f_incorporated } set_variable = bsq_f_incorporated }
+		else = { remove_variable = bsq_f_incorporated }
+		if = { limit = { has_variable = bsq_p2_f_homeland } set_variable = bsq_f_homeland }
+		else = { remove_variable = bsq_f_homeland }
+		if = { limit = { has_variable = bsq_p2_f_coastal } set_variable = bsq_f_coastal }
+		else = { remove_variable = bsq_f_coastal }
+		if = { limit = { has_variable = bsq_p2_f_no_capital } set_variable = bsq_f_no_capital }
+		else = { remove_variable = bsq_f_no_capital }
+		if = { limit = { has_variable = bsq_p2_f_has_bld } set_variable = bsq_f_has_bld }
+		else = { remove_variable = bsq_f_has_bld }
+		if = { limit = { has_variable = bsq_p2_f_no_bld } set_variable = bsq_f_no_bld }
+		else = { remove_variable = bsq_f_no_bld }
+		if = { limit = { has_variable = bsq_p2_f_resource } set_variable = bsq_f_resource }
+		else = { remove_variable = bsq_f_resource }
+		if = { limit = { has_variable = bsq_p2_f_not_building } set_variable = bsq_f_not_building }
+		else = { remove_variable = bsq_f_not_building }
+		if = { limit = { has_variable = bsq_p2_f_arable } set_variable = bsq_f_arable }
+		else = { remove_variable = bsq_f_arable }
+		if = { limit = { has_variable = bsq_p2_f_market } set_variable = bsq_f_market }
+		else = { remove_variable = bsq_f_market }
+		if = { limit = { has_variable = bsq_p2_f_min_pop } set_variable = bsq_f_min_pop }
+		else = { remove_variable = bsq_f_min_pop }
+		if = { limit = { has_variable = bsq_p2_f_lv_cap } set_variable = bsq_f_lv_cap }
+		else = { remove_variable = bsq_f_lv_cap }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_preset_save_3_effect = {
+	bsq_init_effect = yes
+	set_variable = bsq_p3_used
+	set_variable = { name = bsq_p3_bidx value = var:bsq_bidx }
+	set_variable = { name = bsq_p3_levels value = var:bsq_levels }
+	set_variable = { name = bsq_p3_min_pop value = var:bsq_min_pop }
+	set_variable = { name = bsq_p3_lv_cap value = var:bsq_lv_cap }
+	set_variable = { name = bsq_p3_fund value = var:bsq_fund }
+	set_variable = { name = bsq_p3_lvmode value = var:bsq_lvmode }
+	set_variable = { name = bsq_p3_sort value = var:bsq_sort }
+	if = { limit = { has_variable = bsq_f_can_build } set_variable = bsq_p3_f_can_build }
+	else = { remove_variable = bsq_p3_f_can_build }
+	if = { limit = { has_variable = bsq_f_incorporated } set_variable = bsq_p3_f_incorporated }
+	else = { remove_variable = bsq_p3_f_incorporated }
+	if = { limit = { has_variable = bsq_f_homeland } set_variable = bsq_p3_f_homeland }
+	else = { remove_variable = bsq_p3_f_homeland }
+	if = { limit = { has_variable = bsq_f_coastal } set_variable = bsq_p3_f_coastal }
+	else = { remove_variable = bsq_p3_f_coastal }
+	if = { limit = { has_variable = bsq_f_no_capital } set_variable = bsq_p3_f_no_capital }
+	else = { remove_variable = bsq_p3_f_no_capital }
+	if = { limit = { has_variable = bsq_f_has_bld } set_variable = bsq_p3_f_has_bld }
+	else = { remove_variable = bsq_p3_f_has_bld }
+	if = { limit = { has_variable = bsq_f_no_bld } set_variable = bsq_p3_f_no_bld }
+	else = { remove_variable = bsq_p3_f_no_bld }
+	if = { limit = { has_variable = bsq_f_resource } set_variable = bsq_p3_f_resource }
+	else = { remove_variable = bsq_p3_f_resource }
+	if = { limit = { has_variable = bsq_f_not_building } set_variable = bsq_p3_f_not_building }
+	else = { remove_variable = bsq_p3_f_not_building }
+	if = { limit = { has_variable = bsq_f_arable } set_variable = bsq_p3_f_arable }
+	else = { remove_variable = bsq_p3_f_arable }
+	if = { limit = { has_variable = bsq_f_market } set_variable = bsq_p3_f_market }
+	else = { remove_variable = bsq_p3_f_market }
+	if = { limit = { has_variable = bsq_f_min_pop } set_variable = bsq_p3_f_min_pop }
+	else = { remove_variable = bsq_p3_f_min_pop }
+	if = { limit = { has_variable = bsq_f_lv_cap } set_variable = bsq_p3_f_lv_cap }
+	else = { remove_variable = bsq_p3_f_lv_cap }
+}
+bsq_preset_load_3_effect = {
+	bsq_init_effect = yes
+	if = {
+		limit = { has_variable = bsq_p3_used }
+		set_variable = { name = bsq_bidx value = var:bsq_p3_bidx }
+		set_variable = { name = bsq_levels value = var:bsq_p3_levels }
+		set_variable = { name = bsq_min_pop value = var:bsq_p3_min_pop }
+		set_variable = { name = bsq_lv_cap value = var:bsq_p3_lv_cap }
+		set_variable = { name = bsq_fund value = var:bsq_p3_fund }
+		set_variable = { name = bsq_lvmode value = var:bsq_p3_lvmode }
+		set_variable = { name = bsq_sort value = var:bsq_p3_sort }
+		if = { limit = { has_variable = bsq_p3_f_can_build } set_variable = bsq_f_can_build }
+		else = { remove_variable = bsq_f_can_build }
+		if = { limit = { has_variable = bsq_p3_f_incorporated } set_variable = bsq_f_incorporated }
+		else = { remove_variable = bsq_f_incorporated }
+		if = { limit = { has_variable = bsq_p3_f_homeland } set_variable = bsq_f_homeland }
+		else = { remove_variable = bsq_f_homeland }
+		if = { limit = { has_variable = bsq_p3_f_coastal } set_variable = bsq_f_coastal }
+		else = { remove_variable = bsq_f_coastal }
+		if = { limit = { has_variable = bsq_p3_f_no_capital } set_variable = bsq_f_no_capital }
+		else = { remove_variable = bsq_f_no_capital }
+		if = { limit = { has_variable = bsq_p3_f_has_bld } set_variable = bsq_f_has_bld }
+		else = { remove_variable = bsq_f_has_bld }
+		if = { limit = { has_variable = bsq_p3_f_no_bld } set_variable = bsq_f_no_bld }
+		else = { remove_variable = bsq_f_no_bld }
+		if = { limit = { has_variable = bsq_p3_f_resource } set_variable = bsq_f_resource }
+		else = { remove_variable = bsq_f_resource }
+		if = { limit = { has_variable = bsq_p3_f_not_building } set_variable = bsq_f_not_building }
+		else = { remove_variable = bsq_f_not_building }
+		if = { limit = { has_variable = bsq_p3_f_arable } set_variable = bsq_f_arable }
+		else = { remove_variable = bsq_f_arable }
+		if = { limit = { has_variable = bsq_p3_f_market } set_variable = bsq_f_market }
+		else = { remove_variable = bsq_f_market }
+		if = { limit = { has_variable = bsq_p3_f_min_pop } set_variable = bsq_f_min_pop }
+		else = { remove_variable = bsq_f_min_pop }
+		if = { limit = { has_variable = bsq_p3_f_lv_cap } set_variable = bsq_f_lv_cap }
+		else = { remove_variable = bsq_f_lv_cap }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_preset_save_4_effect = {
+	bsq_init_effect = yes
+	set_variable = bsq_p4_used
+	set_variable = { name = bsq_p4_bidx value = var:bsq_bidx }
+	set_variable = { name = bsq_p4_levels value = var:bsq_levels }
+	set_variable = { name = bsq_p4_min_pop value = var:bsq_min_pop }
+	set_variable = { name = bsq_p4_lv_cap value = var:bsq_lv_cap }
+	set_variable = { name = bsq_p4_fund value = var:bsq_fund }
+	set_variable = { name = bsq_p4_lvmode value = var:bsq_lvmode }
+	set_variable = { name = bsq_p4_sort value = var:bsq_sort }
+	if = { limit = { has_variable = bsq_f_can_build } set_variable = bsq_p4_f_can_build }
+	else = { remove_variable = bsq_p4_f_can_build }
+	if = { limit = { has_variable = bsq_f_incorporated } set_variable = bsq_p4_f_incorporated }
+	else = { remove_variable = bsq_p4_f_incorporated }
+	if = { limit = { has_variable = bsq_f_homeland } set_variable = bsq_p4_f_homeland }
+	else = { remove_variable = bsq_p4_f_homeland }
+	if = { limit = { has_variable = bsq_f_coastal } set_variable = bsq_p4_f_coastal }
+	else = { remove_variable = bsq_p4_f_coastal }
+	if = { limit = { has_variable = bsq_f_no_capital } set_variable = bsq_p4_f_no_capital }
+	else = { remove_variable = bsq_p4_f_no_capital }
+	if = { limit = { has_variable = bsq_f_has_bld } set_variable = bsq_p4_f_has_bld }
+	else = { remove_variable = bsq_p4_f_has_bld }
+	if = { limit = { has_variable = bsq_f_no_bld } set_variable = bsq_p4_f_no_bld }
+	else = { remove_variable = bsq_p4_f_no_bld }
+	if = { limit = { has_variable = bsq_f_resource } set_variable = bsq_p4_f_resource }
+	else = { remove_variable = bsq_p4_f_resource }
+	if = { limit = { has_variable = bsq_f_not_building } set_variable = bsq_p4_f_not_building }
+	else = { remove_variable = bsq_p4_f_not_building }
+	if = { limit = { has_variable = bsq_f_arable } set_variable = bsq_p4_f_arable }
+	else = { remove_variable = bsq_p4_f_arable }
+	if = { limit = { has_variable = bsq_f_market } set_variable = bsq_p4_f_market }
+	else = { remove_variable = bsq_p4_f_market }
+	if = { limit = { has_variable = bsq_f_min_pop } set_variable = bsq_p4_f_min_pop }
+	else = { remove_variable = bsq_p4_f_min_pop }
+	if = { limit = { has_variable = bsq_f_lv_cap } set_variable = bsq_p4_f_lv_cap }
+	else = { remove_variable = bsq_p4_f_lv_cap }
+}
+bsq_preset_load_4_effect = {
+	bsq_init_effect = yes
+	if = {
+		limit = { has_variable = bsq_p4_used }
+		set_variable = { name = bsq_bidx value = var:bsq_p4_bidx }
+		set_variable = { name = bsq_levels value = var:bsq_p4_levels }
+		set_variable = { name = bsq_min_pop value = var:bsq_p4_min_pop }
+		set_variable = { name = bsq_lv_cap value = var:bsq_p4_lv_cap }
+		set_variable = { name = bsq_fund value = var:bsq_p4_fund }
+		set_variable = { name = bsq_lvmode value = var:bsq_p4_lvmode }
+		set_variable = { name = bsq_sort value = var:bsq_p4_sort }
+		if = { limit = { has_variable = bsq_p4_f_can_build } set_variable = bsq_f_can_build }
+		else = { remove_variable = bsq_f_can_build }
+		if = { limit = { has_variable = bsq_p4_f_incorporated } set_variable = bsq_f_incorporated }
+		else = { remove_variable = bsq_f_incorporated }
+		if = { limit = { has_variable = bsq_p4_f_homeland } set_variable = bsq_f_homeland }
+		else = { remove_variable = bsq_f_homeland }
+		if = { limit = { has_variable = bsq_p4_f_coastal } set_variable = bsq_f_coastal }
+		else = { remove_variable = bsq_f_coastal }
+		if = { limit = { has_variable = bsq_p4_f_no_capital } set_variable = bsq_f_no_capital }
+		else = { remove_variable = bsq_f_no_capital }
+		if = { limit = { has_variable = bsq_p4_f_has_bld } set_variable = bsq_f_has_bld }
+		else = { remove_variable = bsq_f_has_bld }
+		if = { limit = { has_variable = bsq_p4_f_no_bld } set_variable = bsq_f_no_bld }
+		else = { remove_variable = bsq_f_no_bld }
+		if = { limit = { has_variable = bsq_p4_f_resource } set_variable = bsq_f_resource }
+		else = { remove_variable = bsq_f_resource }
+		if = { limit = { has_variable = bsq_p4_f_not_building } set_variable = bsq_f_not_building }
+		else = { remove_variable = bsq_f_not_building }
+		if = { limit = { has_variable = bsq_p4_f_arable } set_variable = bsq_f_arable }
+		else = { remove_variable = bsq_f_arable }
+		if = { limit = { has_variable = bsq_p4_f_market } set_variable = bsq_f_market }
+		else = { remove_variable = bsq_f_market }
+		if = { limit = { has_variable = bsq_p4_f_min_pop } set_variable = bsq_f_min_pop }
+		else = { remove_variable = bsq_f_min_pop }
+		if = { limit = { has_variable = bsq_p4_f_lv_cap } set_variable = bsq_f_lv_cap }
+		else = { remove_variable = bsq_f_lv_cap }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_preset_save_5_effect = {
+	bsq_init_effect = yes
+	set_variable = bsq_p5_used
+	set_variable = { name = bsq_p5_bidx value = var:bsq_bidx }
+	set_variable = { name = bsq_p5_levels value = var:bsq_levels }
+	set_variable = { name = bsq_p5_min_pop value = var:bsq_min_pop }
+	set_variable = { name = bsq_p5_lv_cap value = var:bsq_lv_cap }
+	set_variable = { name = bsq_p5_fund value = var:bsq_fund }
+	set_variable = { name = bsq_p5_lvmode value = var:bsq_lvmode }
+	set_variable = { name = bsq_p5_sort value = var:bsq_sort }
+	if = { limit = { has_variable = bsq_f_can_build } set_variable = bsq_p5_f_can_build }
+	else = { remove_variable = bsq_p5_f_can_build }
+	if = { limit = { has_variable = bsq_f_incorporated } set_variable = bsq_p5_f_incorporated }
+	else = { remove_variable = bsq_p5_f_incorporated }
+	if = { limit = { has_variable = bsq_f_homeland } set_variable = bsq_p5_f_homeland }
+	else = { remove_variable = bsq_p5_f_homeland }
+	if = { limit = { has_variable = bsq_f_coastal } set_variable = bsq_p5_f_coastal }
+	else = { remove_variable = bsq_p5_f_coastal }
+	if = { limit = { has_variable = bsq_f_no_capital } set_variable = bsq_p5_f_no_capital }
+	else = { remove_variable = bsq_p5_f_no_capital }
+	if = { limit = { has_variable = bsq_f_has_bld } set_variable = bsq_p5_f_has_bld }
+	else = { remove_variable = bsq_p5_f_has_bld }
+	if = { limit = { has_variable = bsq_f_no_bld } set_variable = bsq_p5_f_no_bld }
+	else = { remove_variable = bsq_p5_f_no_bld }
+	if = { limit = { has_variable = bsq_f_resource } set_variable = bsq_p5_f_resource }
+	else = { remove_variable = bsq_p5_f_resource }
+	if = { limit = { has_variable = bsq_f_not_building } set_variable = bsq_p5_f_not_building }
+	else = { remove_variable = bsq_p5_f_not_building }
+	if = { limit = { has_variable = bsq_f_arable } set_variable = bsq_p5_f_arable }
+	else = { remove_variable = bsq_p5_f_arable }
+	if = { limit = { has_variable = bsq_f_market } set_variable = bsq_p5_f_market }
+	else = { remove_variable = bsq_p5_f_market }
+	if = { limit = { has_variable = bsq_f_min_pop } set_variable = bsq_p5_f_min_pop }
+	else = { remove_variable = bsq_p5_f_min_pop }
+	if = { limit = { has_variable = bsq_f_lv_cap } set_variable = bsq_p5_f_lv_cap }
+	else = { remove_variable = bsq_p5_f_lv_cap }
+}
+bsq_preset_load_5_effect = {
+	bsq_init_effect = yes
+	if = {
+		limit = { has_variable = bsq_p5_used }
+		set_variable = { name = bsq_bidx value = var:bsq_p5_bidx }
+		set_variable = { name = bsq_levels value = var:bsq_p5_levels }
+		set_variable = { name = bsq_min_pop value = var:bsq_p5_min_pop }
+		set_variable = { name = bsq_lv_cap value = var:bsq_p5_lv_cap }
+		set_variable = { name = bsq_fund value = var:bsq_p5_fund }
+		set_variable = { name = bsq_lvmode value = var:bsq_p5_lvmode }
+		set_variable = { name = bsq_sort value = var:bsq_p5_sort }
+		if = { limit = { has_variable = bsq_p5_f_can_build } set_variable = bsq_f_can_build }
+		else = { remove_variable = bsq_f_can_build }
+		if = { limit = { has_variable = bsq_p5_f_incorporated } set_variable = bsq_f_incorporated }
+		else = { remove_variable = bsq_f_incorporated }
+		if = { limit = { has_variable = bsq_p5_f_homeland } set_variable = bsq_f_homeland }
+		else = { remove_variable = bsq_f_homeland }
+		if = { limit = { has_variable = bsq_p5_f_coastal } set_variable = bsq_f_coastal }
+		else = { remove_variable = bsq_f_coastal }
+		if = { limit = { has_variable = bsq_p5_f_no_capital } set_variable = bsq_f_no_capital }
+		else = { remove_variable = bsq_f_no_capital }
+		if = { limit = { has_variable = bsq_p5_f_has_bld } set_variable = bsq_f_has_bld }
+		else = { remove_variable = bsq_f_has_bld }
+		if = { limit = { has_variable = bsq_p5_f_no_bld } set_variable = bsq_f_no_bld }
+		else = { remove_variable = bsq_f_no_bld }
+		if = { limit = { has_variable = bsq_p5_f_resource } set_variable = bsq_f_resource }
+		else = { remove_variable = bsq_f_resource }
+		if = { limit = { has_variable = bsq_p5_f_not_building } set_variable = bsq_f_not_building }
+		else = { remove_variable = bsq_f_not_building }
+		if = { limit = { has_variable = bsq_p5_f_arable } set_variable = bsq_f_arable }
+		else = { remove_variable = bsq_f_arable }
+		if = { limit = { has_variable = bsq_p5_f_market } set_variable = bsq_f_market }
+		else = { remove_variable = bsq_f_market }
+		if = { limit = { has_variable = bsq_p5_f_min_pop } set_variable = bsq_f_min_pop }
+		else = { remove_variable = bsq_f_min_pop }
+		if = { limit = { has_variable = bsq_p5_f_lv_cap } set_variable = bsq_f_lv_cap }
+		else = { remove_variable = bsq_f_lv_cap }
+		bsq_apply_filter_effect = yes
+	}
+}

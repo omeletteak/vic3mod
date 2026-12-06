@@ -1,0 +1,32 @@
+# 配布用 zip
+*.zip
+
+# Victoria 3 のセーブ・ログ
+*.v3
+save games/
+logs/
+error.log
+
+# save_chronicle が作るもの
+*.db
+*.db-journal
+*.sqlite
+*_report.html
+*_aar.md
+archive/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / エディタ
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# サンプルは残す
+!save_chronicle/sample/**

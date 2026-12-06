@@ -1,0 +1,822 @@
+﻿# BSQ scripted GUIs. Root = the local player's country: GuiScope.SetRoot( GetPlayer.MakeScope ).End
+
+bsq_apply_filter = {
+	scope = country
+	effect = {
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_build = {
+	scope = country
+	is_valid = { has_variable_list = bsq_selected }
+	effect = {
+		bsq_build_effect = yes
+	}
+}
+
+bsq_build_one = {
+	scope = country
+	saved_scopes = { bsq_target }
+	effect = {
+		bsq_init_effect = yes
+		scope:bsq_target = { bsq_queue_selected_building_effect = yes }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_select_all = {
+	scope = country
+	is_valid = { has_variable_list = bsq_candidates }
+	effect = {
+		bsq_init_effect = yes
+		every_in_list = {
+			variable = bsq_candidates
+			save_temporary_scope_as = bsq_s
+			root = {
+				if = {
+					limit = { NOT = { is_target_in_variable_list = { name = bsq_selected target = scope:bsq_s } } }
+					add_to_variable_list = { name = bsq_selected target = scope:bsq_s }
+				}
+			}
+		}
+	}
+}
+
+bsq_select_invert = {
+	scope = country
+	is_valid = { has_variable_list = bsq_candidates }
+	effect = {
+		bsq_init_effect = yes
+		every_in_list = {
+			variable = bsq_candidates
+			save_temporary_scope_as = bsq_s
+			root = {
+				if = {
+					limit = { is_target_in_variable_list = { name = bsq_selected target = scope:bsq_s } }
+					remove_list_variable = { name = bsq_selected target = scope:bsq_s }
+				}
+				else = { add_to_variable_list = { name = bsq_selected target = scope:bsq_s } }
+			}
+		}
+	}
+}
+
+bsq_clear_selection = {
+	scope = country
+	effect = {
+		clear_variable_list = bsq_selected
+	}
+}
+
+bsq_toggle_state = {
+	scope = country
+	saved_scopes = { bsq_target }
+	effect = {
+		if = {
+			limit = { is_target_in_variable_list = { name = bsq_selected target = scope:bsq_target } }
+			remove_list_variable = { name = bsq_selected target = scope:bsq_target }
+		}
+		else = { add_to_variable_list = { name = bsq_selected target = scope:bsq_target } }
+	}
+}
+
+bsq_state_selected = {
+	scope = country
+	saved_scopes = { bsq_target }
+	is_shown = { is_target_in_variable_list = { name = bsq_selected target = scope:bsq_target } }
+	effect = { }
+}
+
+bsq_exclude_state = {
+	scope = country
+	saved_scopes = { bsq_target }
+	effect = {
+		add_to_variable_list = { name = bsq_excluded target = scope:bsq_target }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_clear_excluded = {
+	scope = country
+	is_valid = { has_variable_list = bsq_excluded }
+	effect = {
+		clear_variable_list = bsq_excluded
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_bidx_next_1 = {
+	scope = country
+	effect = {
+		bsq_bidx_step_effect = { STEP = 1 }
+	}
+}
+
+bsq_bidx_next_5 = {
+	scope = country
+	effect = {
+		bsq_bidx_step_effect = { STEP = 5 }
+	}
+}
+
+bsq_bidx_prev_1 = {
+	scope = country
+	effect = {
+		bsq_bidx_step_effect = { STEP = -1 }
+	}
+}
+
+bsq_bidx_prev_5 = {
+	scope = country
+	effect = {
+		bsq_bidx_step_effect = { STEP = -5 }
+	}
+}
+
+bsq_pick_b1 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 1 }
+	}
+}
+
+bsq_pick_b2 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 2 }
+	}
+}
+
+bsq_pick_b3 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 3 }
+	}
+}
+
+bsq_pick_b4 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 4 }
+	}
+}
+
+bsq_pick_b5 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 5 }
+	}
+}
+
+bsq_pick_b6 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 6 }
+	}
+}
+
+bsq_pick_b7 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 7 }
+	}
+}
+
+bsq_pick_b8 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 8 }
+	}
+}
+
+bsq_pick_b9 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 9 }
+	}
+}
+
+bsq_pick_b10 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 10 }
+	}
+}
+
+bsq_pick_b11 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 11 }
+	}
+}
+
+bsq_pick_b12 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 12 }
+	}
+}
+
+bsq_pick_b13 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 13 }
+	}
+}
+
+bsq_pick_b14 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 14 }
+	}
+}
+
+bsq_pick_b15 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 15 }
+	}
+}
+
+bsq_pick_b16 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 16 }
+	}
+}
+
+bsq_pick_b17 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 17 }
+	}
+}
+
+bsq_pick_b18 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 18 }
+	}
+}
+
+bsq_pick_b19 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 19 }
+	}
+}
+
+bsq_pick_b20 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 20 }
+	}
+}
+
+bsq_pick_b21 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 21 }
+	}
+}
+
+bsq_pick_b22 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 22 }
+	}
+}
+
+bsq_pick_b23 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 23 }
+	}
+}
+
+bsq_pick_b24 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 24 }
+	}
+}
+
+bsq_pick_b25 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 25 }
+	}
+}
+
+bsq_pick_b26 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 26 }
+	}
+}
+
+bsq_pick_b27 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 27 }
+	}
+}
+
+bsq_pick_b28 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 28 }
+	}
+}
+
+bsq_pick_b29 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 29 }
+	}
+}
+
+bsq_pick_b30 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 30 }
+	}
+}
+
+bsq_pick_b31 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 31 }
+	}
+}
+
+bsq_pick_b32 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 32 }
+	}
+}
+
+bsq_pick_b33 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 33 }
+	}
+}
+
+bsq_pick_b34 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 34 }
+	}
+}
+
+bsq_pick_b35 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 35 }
+	}
+}
+
+bsq_pick_b36 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 36 }
+	}
+}
+
+bsq_pick_b37 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 37 }
+	}
+}
+
+bsq_pick_b38 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 38 }
+	}
+}
+
+bsq_pick_b39 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 39 }
+	}
+}
+
+bsq_pick_b40 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 40 }
+	}
+}
+
+bsq_pick_b41 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 41 }
+	}
+}
+
+bsq_pick_b42 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 42 }
+	}
+}
+
+bsq_pick_b43 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 43 }
+	}
+}
+
+bsq_pick_b44 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 44 }
+	}
+}
+
+bsq_pick_b45 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 45 }
+	}
+}
+
+bsq_pick_b46 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 46 }
+	}
+}
+
+bsq_pick_b47 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 47 }
+	}
+}
+
+bsq_pick_b48 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 48 }
+	}
+}
+
+bsq_pick_b49 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 49 }
+	}
+}
+
+bsq_pick_b50 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 50 }
+	}
+}
+
+bsq_pick_b51 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 51 }
+	}
+}
+
+bsq_pick_b52 = {
+	scope = country
+	effect = {
+		bsq_bidx_set_effect = { I = 52 }
+	}
+}
+
+bsq_levels_add_1 = {
+	scope = country
+	effect = {
+		bsq_levels_step_effect = { STEP = 1 }
+	}
+}
+
+bsq_levels_add_5 = {
+	scope = country
+	effect = {
+		bsq_levels_step_effect = { STEP = 5 }
+	}
+}
+
+bsq_levels_sub_1 = {
+	scope = country
+	effect = {
+		bsq_levels_step_effect = { STEP = -1 }
+	}
+}
+
+bsq_levels_sub_5 = {
+	scope = country
+	effect = {
+		bsq_levels_step_effect = { STEP = -5 }
+	}
+}
+
+bsq_min_pop_add_1 = {
+	scope = country
+	effect = {
+		bsq_min_pop_step_effect = { STEP = 1 }
+	}
+}
+
+bsq_min_pop_add_5 = {
+	scope = country
+	effect = {
+		bsq_min_pop_step_effect = { STEP = 5 }
+	}
+}
+
+bsq_min_pop_sub_1 = {
+	scope = country
+	effect = {
+		bsq_min_pop_step_effect = { STEP = -1 }
+	}
+}
+
+bsq_min_pop_sub_5 = {
+	scope = country
+	effect = {
+		bsq_min_pop_step_effect = { STEP = -5 }
+	}
+}
+
+bsq_lv_cap_add_1 = {
+	scope = country
+	effect = {
+		bsq_lv_cap_step_effect = { STEP = 1 }
+	}
+}
+
+bsq_lv_cap_add_5 = {
+	scope = country
+	effect = {
+		bsq_lv_cap_step_effect = { STEP = 5 }
+	}
+}
+
+bsq_lv_cap_sub_1 = {
+	scope = country
+	effect = {
+		bsq_lv_cap_step_effect = { STEP = -1 }
+	}
+}
+
+bsq_lv_cap_sub_5 = {
+	scope = country
+	effect = {
+		bsq_lv_cap_step_effect = { STEP = -5 }
+	}
+}
+
+bsq_fund_cycle = {
+	scope = country
+	effect = {
+		bsq_fund_cycle_effect = yes
+	}
+}
+
+bsq_lvmode_cycle = {
+	scope = country
+	effect = {
+		bsq_lvmode_cycle_effect = yes
+	}
+}
+
+bsq_sort_cycle = {
+	scope = country
+	effect = {
+		bsq_sort_cycle_effect = yes
+	}
+}
+
+bsq_toggle_f_can_build = {
+	scope = country
+	is_shown = { has_variable = bsq_f_can_build }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_can_build } remove_variable = bsq_f_can_build }
+		else = { set_variable = bsq_f_can_build }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_incorporated = {
+	scope = country
+	is_shown = { has_variable = bsq_f_incorporated }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_incorporated } remove_variable = bsq_f_incorporated }
+		else = { set_variable = bsq_f_incorporated }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_homeland = {
+	scope = country
+	is_shown = { has_variable = bsq_f_homeland }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_homeland } remove_variable = bsq_f_homeland }
+		else = { set_variable = bsq_f_homeland }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_coastal = {
+	scope = country
+	is_shown = { has_variable = bsq_f_coastal }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_coastal } remove_variable = bsq_f_coastal }
+		else = { set_variable = bsq_f_coastal }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_no_capital = {
+	scope = country
+	is_shown = { has_variable = bsq_f_no_capital }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_no_capital } remove_variable = bsq_f_no_capital }
+		else = { set_variable = bsq_f_no_capital }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_has_bld = {
+	scope = country
+	is_shown = { has_variable = bsq_f_has_bld }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_has_bld } remove_variable = bsq_f_has_bld }
+		else = { set_variable = bsq_f_has_bld }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_no_bld = {
+	scope = country
+	is_shown = { has_variable = bsq_f_no_bld }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_no_bld } remove_variable = bsq_f_no_bld }
+		else = { set_variable = bsq_f_no_bld }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_resource = {
+	scope = country
+	is_shown = { has_variable = bsq_f_resource }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_resource } remove_variable = bsq_f_resource }
+		else = { set_variable = bsq_f_resource }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_not_building = {
+	scope = country
+	is_shown = { has_variable = bsq_f_not_building }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_not_building } remove_variable = bsq_f_not_building }
+		else = { set_variable = bsq_f_not_building }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_arable = {
+	scope = country
+	is_shown = { has_variable = bsq_f_arable }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_arable } remove_variable = bsq_f_arable }
+		else = { set_variable = bsq_f_arable }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_market = {
+	scope = country
+	is_shown = { has_variable = bsq_f_market }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_market } remove_variable = bsq_f_market }
+		else = { set_variable = bsq_f_market }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_min_pop = {
+	scope = country
+	is_shown = { has_variable = bsq_f_min_pop }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_min_pop } remove_variable = bsq_f_min_pop }
+		else = { set_variable = bsq_f_min_pop }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_toggle_f_lv_cap = {
+	scope = country
+	is_shown = { has_variable = bsq_f_lv_cap }
+	effect = {
+		bsq_init_effect = yes
+		if = { limit = { has_variable = bsq_f_lv_cap } remove_variable = bsq_f_lv_cap }
+		else = { set_variable = bsq_f_lv_cap }
+		bsq_apply_filter_effect = yes
+	}
+}
+
+bsq_preset_save_1 = {
+	scope = country
+	effect = {
+		bsq_preset_save_1_effect = yes
+	}
+}
+
+bsq_preset_load_1 = {
+	scope = country
+	is_valid = { has_variable = bsq_p1_used }
+	effect = {
+		bsq_preset_load_1_effect = yes
+	}
+}
+
+bsq_preset_save_2 = {
+	scope = country
+	effect = {
+		bsq_preset_save_2_effect = yes
+	}
+}
+
+bsq_preset_load_2 = {
+	scope = country
+	is_valid = { has_variable = bsq_p2_used }
+	effect = {
+		bsq_preset_load_2_effect = yes
+	}
+}
+
+bsq_preset_save_3 = {
+	scope = country
+	effect = {
+		bsq_preset_save_3_effect = yes
+	}
+}
+
+bsq_preset_load_3 = {
+	scope = country
+	is_valid = { has_variable = bsq_p3_used }
+	effect = {
+		bsq_preset_load_3_effect = yes
+	}
+}
+
+bsq_preset_save_4 = {
+	scope = country
+	effect = {
+		bsq_preset_save_4_effect = yes
+	}
+}
+
+bsq_preset_load_4 = {
+	scope = country
+	is_valid = { has_variable = bsq_p4_used }
+	effect = {
+		bsq_preset_load_4_effect = yes
+	}
+}
+
+bsq_preset_save_5 = {
+	scope = country
+	effect = {
+		bsq_preset_save_5_effect = yes
+	}
+}
+
+bsq_preset_load_5 = {
+	scope = country
+	is_valid = { has_variable = bsq_p5_used }
+	effect = {
+		bsq_preset_load_5_effect = yes
+	}
+}

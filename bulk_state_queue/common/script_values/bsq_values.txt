@@ -1,0 +1,266 @@
+﻿# Country-scope values are read by the GUI with GetPlayer.MakeScope.ScriptValue(...);
+# state-scope values (bsq_cur_level_sv etc.) read the player's settings through owner.
+
+# State scope: current level of the chosen building in this state (0 if none). Under-construction levels not counted.
+bsq_cur_level_sv = {
+	value = 0
+	if = {
+		limit = { owner = { var:bsq_bidx = 1 } has_building = building_food_industry }
+		value = b:building_food_industry.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 2 } has_building = building_textile_mill }
+		value = b:building_textile_mill.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 3 } has_building = building_furniture_manufactory }
+		value = b:building_furniture_manufactory.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 4 } has_building = building_glassworks }
+		value = b:building_glassworks.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 5 } has_building = building_tooling_workshop }
+		value = b:building_tooling_workshop.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 6 } has_building = building_paper_mill }
+		value = b:building_paper_mill.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 7 } has_building = building_chemical_plant }
+		value = b:building_chemical_plant.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 8 } has_building = building_synthetics_plant }
+		value = b:building_synthetics_plant.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 9 } has_building = building_steel_mill }
+		value = b:building_steel_mill.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 10 } has_building = building_motor_industry }
+		value = b:building_motor_industry.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 11 } has_building = building_automotive_industry }
+		value = b:building_automotive_industry.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 12 } has_building = building_shipyard }
+		value = b:building_shipyard.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 13 } has_building = building_electrics_industry }
+		value = b:building_electrics_industry.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 14 } has_building = building_arms_industry }
+		value = b:building_arms_industry.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 15 } has_building = building_artillery_foundry }
+		value = b:building_artillery_foundry.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 16 } has_building = building_munition_plant }
+		value = b:building_munition_plant.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 17 } has_building = building_explosives_factory }
+		value = b:building_explosives_factory.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 18 } has_building = building_power_plant }
+		value = b:building_power_plant.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 19 } has_building = building_iron_mine }
+		value = b:building_iron_mine.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 20 } has_building = building_coal_mine }
+		value = b:building_coal_mine.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 21 } has_building = building_lead_mine }
+		value = b:building_lead_mine.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 22 } has_building = building_sulfur_mine }
+		value = b:building_sulfur_mine.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 23 } has_building = building_gold_mine }
+		value = b:building_gold_mine.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 24 } has_building = building_copper_mine }
+		value = b:building_copper_mine.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 25 } has_building = building_logging_camp }
+		value = b:building_logging_camp.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 26 } has_building = building_fishing_wharf }
+		value = b:building_fishing_wharf.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 27 } has_building = building_whaling_station }
+		value = b:building_whaling_station.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 28 } has_building = building_oil_rig }
+		value = b:building_oil_rig.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 29 } has_building = building_wheat_farm }
+		value = b:building_wheat_farm.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 30 } has_building = building_rice_farm }
+		value = b:building_rice_farm.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 31 } has_building = building_maize_farm }
+		value = b:building_maize_farm.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 32 } has_building = building_millet_farm }
+		value = b:building_millet_farm.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 33 } has_building = building_rye_farm }
+		value = b:building_rye_farm.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 34 } has_building = building_livestock_ranch }
+		value = b:building_livestock_ranch.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 35 } has_building = building_cotton_plantation }
+		value = b:building_cotton_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 36 } has_building = building_coffee_plantation }
+		value = b:building_coffee_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 37 } has_building = building_tea_plantation }
+		value = b:building_tea_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 38 } has_building = building_tobacco_plantation }
+		value = b:building_tobacco_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 39 } has_building = building_sugar_plantation }
+		value = b:building_sugar_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 40 } has_building = building_dye_plantation }
+		value = b:building_dye_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 41 } has_building = building_opium_plantation }
+		value = b:building_opium_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 42 } has_building = building_silk_plantation }
+		value = b:building_silk_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 43 } has_building = building_banana_plantation }
+		value = b:building_banana_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 44 } has_building = building_vineyard }
+		value = b:building_vineyard.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 45 } has_building = building_rubber_plantation }
+		value = b:building_rubber_plantation.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 46 } has_building = building_railway }
+		value = b:building_railway.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 47 } has_building = building_port }
+		value = b:building_port.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 48 } has_building = building_university }
+		value = b:building_university.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 49 } has_building = building_government_administration }
+		value = b:building_government_administration.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 50 } has_building = building_construction_sector }
+		value = b:building_construction_sector.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 51 } has_building = building_barrack }
+		value = b:building_barrack.level
+	}
+	else_if = {
+		limit = { owner = { var:bsq_bidx = 52 } has_building = building_naval_administration }
+		value = b:building_naval_administration.level
+	}
+}
+bsq_min_pop_abs_sv = {
+	value = owner.var:bsq_min_pop
+	multiply = 100000
+}
+bsq_sort_pop_sv = { value = state_population }
+bsq_sort_gdp_sv = { value = gdp }
+bsq_sort_lowlv_sv = {
+	value = 0
+	subtract = bsq_cur_level_sv
+}
+
+bsq_selected_count_sv = {
+	value = 0
+	every_in_list = { variable = bsq_selected add = 1 }
+}
+bsq_candidate_count_sv = {
+	value = 0
+	every_in_list = { variable = bsq_candidates add = 1 }
+}
+bsq_excluded_count_sv = {
+	value = 0
+	every_in_list = { variable = bsq_excluded add = 1 }
+}
+bsq_bidx_sv = {
+	value = 1
+	if = { limit = { has_variable = bsq_bidx } value = var:bsq_bidx }
+}
+bsq_levels_sv = {
+	value = 1
+	if = { limit = { has_variable = bsq_levels } value = var:bsq_levels }
+}
+bsq_min_pop_sv = {
+	value = 1
+	if = { limit = { has_variable = bsq_min_pop } value = var:bsq_min_pop }
+}
+bsq_lv_cap_sv = {
+	value = 10
+	if = { limit = { has_variable = bsq_lv_cap } value = var:bsq_lv_cap }
+}
+bsq_fund_sv = {
+	value = 1
+	if = { limit = { has_variable = bsq_fund } value = var:bsq_fund }
+}
+bsq_lvmode_sv = {
+	value = 1
+	if = { limit = { has_variable = bsq_lvmode } value = var:bsq_lvmode }
+}
+bsq_sort_sv = {
+	value = 1
+	if = { limit = { has_variable = bsq_sort } value = var:bsq_sort }
+}

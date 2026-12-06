@@ -1,0 +1,15 @@
+{
+  "name": "Bulk State Queue (BSQ)",
+  "id": "bulk_state_queue",
+  "version": "0.2.1",
+  "supported_game_version": "1.15.*",
+  "short_description": "Filter states, multi-select them and queue construction in bulk.",
+  "tags": [
+    "Gameplay",
+    "GUI"
+  ],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

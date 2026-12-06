@@ -1,0 +1,3 @@
+﻿# Bulk State Queue: created at startup on top of the HUD (additive).
+gui/bsq_window.gui = bsq_launcher
+gui/bsq_window.gui = bsq_window
