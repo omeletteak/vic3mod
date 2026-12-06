@@ -1,50 +1,205 @@
 {
-  "_comment": "セーブ内のキー名は推定を含みます。probe の出力を見て keys / paths を直し、remap で再計算できます。",
-  "skip_top_level": ["pops", "pop_manager", "buildings", "building_manager", "building_ownership_manager",
-    "provinces", "province_manager", "market_manager", "trade_route_manager", "trade_routes",
-    "goods_manager", "pop_needs", "cultures", "states", "state_manager", "variables"],
+  "_comment": "キー名は 1.15.3 の実セーブ（ZIPテキスト形式）で確認済み（2026-12-06）。paths は完全一致、keys は末尾キー名で探します。",
+  "skip_top_level": [
+    "pops",
+    "pop_manager",
+    "buildings",
+    "building_manager",
+    "building_ownership_manager",
+    "provinces",
+    "province_manager",
+    "market_manager",
+    "trade_route_manager",
+    "trade_routes",
+    "goods_manager",
+    "pop_needs",
+    "cultures",
+    "states",
+    "state_manager",
+    "variables"
+  ],
   "max_block_mb": 60,
   "flatten_depth": 6,
-  "character_managers": ["character_manager", "characters"],
-  "character_fields": ["ruler", "heir"],
+  "character_managers": [
+    "character_manager",
+    "characters"
+  ],
+  "character_fields": [
+    "ruler",
+    "heir"
+  ],
   "country_ref_regex": "^(country|owner|initiator|target|attacker|defender|holder|first_country|second_country|participants?|countries|.*_country)$",
   "event_manager_regex": "law|war|diplomatic_play|journal|treat|pact|revolution|civil|movement|uprising|secession|election|agreement",
-  "label_keys": ["law", "type", "key", "definition", "name", "war_name", "goal", "entry"],
+  "label_keys": [
+    "law",
+    "type",
+    "key",
+    "definition",
+    "name",
+    "war_name",
+    "goal",
+    "entry"
+  ],
   "manager_names_ja": {
-    "laws": "法律", "law_manager": "法律",
-    "war_manager": "戦争", "wars": "戦争",
-    "diplomatic_plays": "外交的駆け引き", "diplomatic_play_manager": "外交的駆け引き",
-    "journal_entry_manager": "ジャーナル", "journal_entries": "ジャーナル",
-    "treaty_manager": "条約", "treaties": "条約", "pacts": "協定", "pact_manager": "協定",
-    "political_movement_manager": "政治運動", "political_movements": "政治運動",
-    "civil_war_manager": "内戦", "revolution_manager": "革命", "election_manager": "選挙"
+    "laws": "法律",
+    "law_manager": "法律",
+    "war_manager": "戦争",
+    "wars": "戦争",
+    "diplomatic_plays": "外交的駆け引き",
+    "diplomatic_play_manager": "外交的駆け引き",
+    "journal_entry_manager": "ジャーナル",
+    "journal_entries": "ジャーナル",
+    "treaty_manager": "条約",
+    "treaties": "条約",
+    "pacts": "協定",
+    "pact_manager": "協定",
+    "political_movement_manager": "政治運動",
+    "political_movements": "政治運動",
+    "civil_war_manager": "内戦",
+    "revolution_manager": "革命",
+    "election_manager": "選挙"
   },
-  "watched_fields": ["definition", "government", "government_type", "ruler_name", "heir_name", "capital", "rank", "country_type"],
+  "watched_fields": [
+    "definition",
+    "government",
+    "government_type",
+    "ruler_name",
+    "heir_name",
+    "capital",
+    "rank",
+    "country_type"
+  ],
   "watched_fields_ja": {
-    "definition": "国家（タグ）", "government": "政体", "government_type": "政体",
-    "ruler_name": "元首", "heir_name": "後継者", "capital": "首都", "rank": "国家ランク", "country_type": "国家種別"
+    "definition": "国家（タグ）",
+    "government": "政体",
+    "government_type": "政体",
+    "ruler_name": "元首",
+    "heir_name": "後継者",
+    "capital": "首都",
+    "rank": "国家ランク",
+    "country_type": "国家種別"
   },
   "metrics": {
-    "gdp":            {"ja": "GDP", "keys": ["gdp"]},
-    "population":     {"ja": "人口", "keys": ["population", "total_population", "pop_count", "num_pops"]},
-    "literacy":       {"ja": "識字率", "keys": ["literacy", "literacy_rate", "average_literacy", "avg_literacy"], "fmt": "pct"},
-    "sol":            {"ja": "平均生活水準", "keys": ["avg_sol", "average_sol", "standard_of_living", "avg_standard_of_living"]},
-    "gold":           {"ja": "国庫（金準備）", "keys": ["gold_reserves", "money", "treasury"]},
-    "debt":           {"ja": "債務（元本）", "keys": ["principal", "debt", "loans"]},
-    "max_credit":     {"ja": "信用上限", "keys": ["max_credit", "credit_limit", "credit"]},
-    "credit_use":     {"ja": "信用枠の使用率", "derive": "debt / max_credit if max_credit else None", "fmt": "pct"},
-    "interest_rate":  {"ja": "年利", "keys": ["interest_rate", "yearly_interest_rate", "base_interest_rate"], "fmt": "pct"},
-    "income":         {"ja": "週収入", "keys": ["weekly_income", "income", "total_income"]},
-    "expenses":       {"ja": "週支出", "keys": ["weekly_expenses", "expenses", "total_expenses"]},
-    "balance":        {"ja": "週収支", "derive": "income - expenses"},
-    "innovation":     {"ja": "イノベーション", "keys": ["innovation", "weekly_innovation", "innovation_produced"]},
-    "prestige":       {"ja": "威信", "keys": ["prestige"]},
-    "infamy":         {"ja": "悪名", "keys": ["infamy"]},
-    "legitimacy":     {"ja": "正統性", "keys": ["legitimacy"]},
-    "techs":          {"ja": "研究済み技術数", "keys": ["num_researched", "researched_count"]}
+    "gdp": {
+      "ja": "GDP",
+      "paths": [
+        "gdp.channels.0.values[last]"
+      ]
+    },
+    "pop_lower": {
+      "ja": "人口（下層）",
+      "paths": [
+        "pop_statistics.population_lower_strata"
+      ]
+    },
+    "pop_middle": {
+      "ja": "人口（中層）",
+      "paths": [
+        "pop_statistics.population_middle_strata"
+      ]
+    },
+    "pop_upper": {
+      "ja": "人口（上層）",
+      "paths": [
+        "pop_statistics.population_upper_strata"
+      ]
+    },
+    "population": {
+      "ja": "人口",
+      "derive": "pop_lower + pop_middle + pop_upper"
+    },
+    "unemployed": {
+      "ja": "失業者",
+      "paths": [
+        "pop_statistics.population_unemployed_workforce"
+      ]
+    },
+    "radicals": {
+      "ja": "急進派",
+      "paths": [
+        "pop_statistics.population_radicals"
+      ]
+    },
+    "literacy": {
+      "ja": "識字率",
+      "paths": [
+        "literacy.channels.0.values[last]"
+      ],
+      "fmt": "pct"
+    },
+    "sol": {
+      "ja": "平均生活水準",
+      "paths": [
+        "avgsoltrend.channels.0.values[last]"
+      ]
+    },
+    "gold": {
+      "ja": "国庫（金準備）",
+      "paths": [
+        "budget.money"
+      ]
+    },
+    "debt": {
+      "ja": "債務（元本）",
+      "paths": [
+        "budget.principal"
+      ]
+    },
+    "max_credit": {
+      "ja": "信用上限",
+      "paths": [
+        "budget.credit"
+      ]
+    },
+    "credit_use": {
+      "ja": "信用枠の使用率",
+      "derive": "debt / max_credit if max_credit else None",
+      "fmt": "pct"
+    },
+    "balance": {
+      "ja": "週収支（今週の途中値）",
+      "paths": [
+        "budget.balance_trend.current"
+      ]
+    },
+    "investment_pool": {
+      "ja": "投資プール",
+      "paths": [
+        "budget.investment_pool"
+      ]
+    },
+    "prestige": {
+      "ja": "威信",
+      "paths": [
+        "prestige.channels.0.values[last]"
+      ]
+    }
   },
-  "rank_metrics": ["gdp", "prestige"],
-  "chart_order": ["gdp", "population", "literacy", "sol", "debt", "credit_use", "interest_rate", "gold",
-                  "income", "expenses", "innovation", "prestige", "infamy", "legitimacy"],
-  "aar_metrics": ["gdp", "population", "literacy", "sol", "credit_use", "interest_rate", "prestige", "infamy"]
+  "rank_metrics": [
+    "gdp",
+    "prestige"
+  ],
+  "chart_order": [
+    "gdp",
+    "population",
+    "literacy",
+    "sol",
+    "debt",
+    "credit_use",
+    "balance",
+    "gold",
+    "investment_pool",
+    "unemployed",
+    "radicals",
+    "prestige"
+  ],
+  "aar_metrics": [
+    "gdp",
+    "population",
+    "literacy",
+    "sol",
+    "credit_use",
+    "balance",
+    "prestige"
+  ]
 }
